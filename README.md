@@ -18,3 +18,5 @@ Texture Packs and Crop Overhaul-Dependent Addons are okay, and encouraged, provi
 ## Credits
 
 DragN0007 - Producer, Assets, Code
+
+Stepanyaa - Russian Translation

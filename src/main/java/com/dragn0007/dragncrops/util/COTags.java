@@ -27,6 +27,20 @@ public class COTags {
         public static final TagKey<Item> TROPICAL_FISH = forgeTag("tropical_fish");
 
         public static final TagKey<Item> APPLES = forgeTag("apples");
+        public static final TagKey<Item> BLACKBERRIES = forgeTag("blackberries");
+        public static final TagKey<Item> BLUEBERRIES = forgeTag("blueberries");
+        public static final TagKey<Item> CANTALOUPES = forgeTag("cantaloupes");
+        public static final TagKey<Item> CHERRIES = forgeTag("cherries");
+        public static final TagKey<Item> CRANBERRIES = forgeTag("cranberries");
+        public static final TagKey<Item> MANGOES = forgeTag("mangoes");
+        public static final TagKey<Item> HONEYDEWS = forgeTag("honeydews");
+        public static final TagKey<Item> RASPBERRIES = forgeTag("raspberries");
+        public static final TagKey<Item> STRAWBERRIES = forgeTag("strawberries");
+        public static final TagKey<Item> WATERMELONS = forgeTag("watermelons");
+        public static final TagKey<Item> PLUMS = forgeTag("plums");
+        public static final TagKey<Item> CRIMSONBERRIES = forgeTag("crimsonberries");
+        public static final TagKey<Item> GOLDENBERRIES = forgeTag("goldenberries");
+        public static final TagKey<Item> GRAPES = forgeTag("grapes");
         public static final TagKey<Item> CARROTS = forgeTag("carrots");
         public static final TagKey<Item> POTATOES = forgeTag("potatoes");
         public static final TagKey<Item> BEETS = forgeTag("beets");
