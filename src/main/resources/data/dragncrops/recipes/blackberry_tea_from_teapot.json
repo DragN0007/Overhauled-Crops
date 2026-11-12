@@ -1,0 +1,14 @@
+{
+  "type": "dragncrops:teapot_jei",
+  "ingredients": [
+    {
+      "item": "dragncrops:tea_leaf"
+    },
+    {
+      "item": "dragncrops:blackberry"
+    }
+  ],
+  "output": {
+    "item": "dragncrops:blackberry_tea"
+  }
+}

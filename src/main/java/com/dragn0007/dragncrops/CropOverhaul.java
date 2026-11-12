@@ -3,6 +3,7 @@ package com.dragn0007.dragncrops;
 import com.dragn0007.dragncrops.blocks.COBlockEntities;
 import com.dragn0007.dragncrops.blocks.COBlocks;
 import com.dragn0007.dragncrops.common.gui.COMenuTypes;
+import com.dragn0007.dragncrops.compat.jei.JEIRecipes;
 import com.dragn0007.dragncrops.items.COItemGroup;
 import com.dragn0007.dragncrops.items.COItems;
 import com.dragn0007.dragncrops.recipe.CORecipes;
@@ -28,6 +29,7 @@ public class CropOverhaul {
         COBlockEntities.register(eventBus);
         COMenuTypes.register(eventBus);
         CORecipes.register(eventBus);
+        JEIRecipes.register(eventBus);
 
         MinecraftForge.EVENT_BUS.register(this);
     }

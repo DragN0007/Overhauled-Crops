@@ -1,0 +1,27 @@
+{
+  "replace": false,
+  "values": [
+    "dragncrops:red_apple_leaves",
+    "dragncrops:mango_leaves",
+    "dragncrops:coconut_leaves",
+    "dragncrops:lime_leaves",
+    "dragncrops:plum_leaves",
+    "dragncrops:corn",
+    "dragncrops:strawberries",
+    "dragncrops:yellow_carrots",
+    "dragncrops:red_potatoes",
+    "dragncrops:peanuts",
+    "dragncrops:cucumbers",
+    "dragncrops:garlic",
+    "dragncrops:rice",
+    "dragncrops:cantaloupe",
+    "dragncrops:honeydew",
+    "dragncrops:rosemary",
+    "dragncrops:blueberries",
+    "dragncrops:raspberries",
+    "dragncrops:blackberries",
+    "dragncrops:grapes",
+    "dragncrops:soybeans",
+    "dragncrops:tea"
+  ]
+}

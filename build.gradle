@@ -114,6 +114,7 @@ dependencies {
     implementation fg.deobf("curse.maven:legendary-survival-overhaul-840254:7278266")
     implementation fg.deobf("curse.maven:serene-seasons-291874:6398227")
     implementation fg.deobf("curse.maven:glitchcore-955399:5787839")
+    implementation fg.deobf("curse.maven:ecliptic-seasons-1118306:9317849")
 
     implementation fg.deobf("curse.maven:jade-324717:5876199")
     implementation fg.deobf("curse.maven:xaeros-minimap-263420:6012833")
@@ -121,7 +122,6 @@ dependencies {
     implementation fg.deobf("curse.maven:worldedit-225608:4586218")
 //    implementation fg.deobf("curse.maven:architectury-api-419699:5137938")
 //    implementation fg.deobf("curse.maven:leawind-third-person-930880:5961735")
-//    implementation fg.deobf("curse.maven:minecraft-comes-alive-reborn-535291:6254999")
 //    implementation fg.deobf("curse.maven:patchouli-306770:4966125")
 //    implementation fg.deobf("curse.maven:terrafirmacraft-302973:5943050")
 }

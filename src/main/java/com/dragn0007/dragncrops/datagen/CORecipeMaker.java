@@ -2,9 +2,10 @@ package com.dragn0007.dragncrops.datagen;
 
 import com.dragn0007.dragncrops.CropOverhaul;
 import com.dragn0007.dragncrops.blocks.COBlocks;
-import com.dragn0007.dragncrops.datagen.compat.TeapotRecipeBuilder;
+import com.dragn0007.dragncrops.datagen.compat.TeapotJeiRecipeBuilder;
 import com.dragn0007.dragncrops.items.COItems;
 import com.dragn0007.dragncrops.util.COTags;
+import com.dragn0007.dragncrops.util.Fruits;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
@@ -24,8 +25,11 @@ public class CORecipeMaker extends RecipeProvider implements IConditionBuilder {
     @Override
     public void buildRecipes(Consumer<FinishedRecipe> pFinishedRecipeConsumer) {
 
-        new TeapotRecipeBuilder(COItems.TEA_LEAF.get(), COItems.TEA.get(), 1)
-                .unlockedBy("has_tea_leaf", has(COItems.TEA_LEAF.get())).save(pFinishedRecipeConsumer); //unused
+        TeapotJeiRecipeBuilder.create(COItems.APPLE_TEA.get())
+                .addIngredient(COTags.Items.TEA_LEAVES)
+                .addIngredient(Fruits.APPLE.item)
+                .unlockedBy("has_tea_leaf", has(COTags.Items.TEA_LEAVES))
+                .save(pFinishedRecipeConsumer, new ResourceLocation(CropOverhaul.MODID, COItems.APPLE_TEA.get() + "_from_teapot"));
 
 
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, COBlocks.DEEPSLATE_TEAPOT.get())
