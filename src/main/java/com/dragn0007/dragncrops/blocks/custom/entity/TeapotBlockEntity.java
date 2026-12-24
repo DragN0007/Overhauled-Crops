@@ -34,28 +34,30 @@ import java.util.Optional;
 public class TeapotBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
    public NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
    int brewTime;
+   int brewTimeTotal;
    public static final int LEAF_SLOT = 0;
    public static final int OUTPUT_SLOT = 1;
    public static final int ADD_IN_SLOT = 2;
    public ItemStack brewingCurrently = null;
 
    protected final ContainerData dataAccess = new ContainerData() {
-      public int get(int slot) {
-          if (slot == LEAF_SLOT) {
-              return TeapotBlockEntity.this.brewTime;
-          }
-          return 0;
+      public int get(int index) {
+         return switch (index) {
+            case 0 -> TeapotBlockEntity.this.brewTime;
+            case 1 -> TeapotBlockEntity.this.brewTimeTotal;
+            default -> 0;
+         };
       }
 
-      public void set(int i, int value) {
-          if (i == LEAF_SLOT) {
-              TeapotBlockEntity.this.brewTime = value;
-          }
-
+      public void set(int index, int value) {
+         switch (index) {
+            case 0 -> TeapotBlockEntity.this.brewTime = value;
+            case 1 -> TeapotBlockEntity.this.brewTimeTotal = value;
+         }
       }
 
       public int getCount() {
-         return 1;
+         return 2;
       }
    };
 
@@ -83,7 +85,7 @@ public class TeapotBlockEntity extends BaseContainerBlockEntity implements World
 
    public static void serverTick(Level level, BlockPos pos, BlockState state, TeapotBlockEntity entity) {
       if (!entity.hasBoilinSource(level, pos)) {
-         if (entity.brewTime < 400 && entity.brewTime > 0) {
+         if (entity.brewTime < entity.brewTimeTotal && entity.brewTime > 0) {
             ++entity.brewTime;
          }
          return;
@@ -126,6 +128,7 @@ public class TeapotBlockEntity extends BaseContainerBlockEntity implements World
              addInSlotItem.shrink(1);
           }
           entity.brewTime = recipe.get().getBrewTime();
+          entity.brewTimeTotal = entity.brewTime;
           setChanged(level, pos, state);
       }
    }
@@ -168,6 +171,7 @@ public class TeapotBlockEntity extends BaseContainerBlockEntity implements World
       this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
       ContainerHelper.loadAllItems(tag, this.items);
       this.brewTime = tag.getShort("BrewTime");
+      this.brewTimeTotal = tag.contains("BrewTimeTotal") ? tag.getShort("BrewTimeTotal") : BrewingMachine.TEAPOT.defaultBrewTime();
       if (tag.contains("BrewingCurrently")) {
          CompoundTag compoundTag = (CompoundTag) tag.get("BrewingCurrently");
          this.brewingCurrently = ItemStack.of(compoundTag);
@@ -177,6 +181,7 @@ public class TeapotBlockEntity extends BaseContainerBlockEntity implements World
    protected void saveAdditional(CompoundTag tag) {
       super.saveAdditional(tag);
       tag.putShort("BrewTime", (short) this.brewTime);
+      tag.putShort("BrewTimeTotal", (short) this.brewTimeTotal);
       if (brewingCurrently != null) {
          CompoundTag compoundTag = new CompoundTag();
          this.brewingCurrently.save(compoundTag);

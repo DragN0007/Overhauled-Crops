@@ -86,7 +86,7 @@ public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 
    public static void serverTick(Level level, BlockPos pos, BlockState state, PotBlockEntity entity) {
       if (!entity.hasBoilinSource(level, pos)) {
-         if (entity.brewTime < 400 && entity.brewTime > 0) {
+         if (entity.brewTime < entity.brewTimeTotal && entity.brewTime > 0) {
             ++entity.brewTime;
          }
          return;
@@ -132,6 +132,7 @@ public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyC
             entity.setItem(LIQUID_SLOT, remainder);
          }
          entity.brewTime = recipe.get().getBrewTime();
+         entity.brewTimeTotal = entity.brewTime;
          setChanged(level, pos, state);
       }
    }
@@ -180,6 +181,7 @@ public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyC
       this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
       ContainerHelper.loadAllItems(tag, this.items);
       this.brewTime = tag.getShort("BrewTime");
+      this.brewTimeTotal = tag.contains("BrewTimeTotal") ? tag.getShort("BrewTimeTotal") : BrewingMachine.POT.defaultBrewTime();
       if (tag.contains("BrewingCurrently")) {
          CompoundTag compoundTag = (CompoundTag) tag.get("BrewingCurrently");
          this.brewingCurrently = ItemStack.of(compoundTag);
@@ -189,6 +191,7 @@ public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyC
    protected void saveAdditional(CompoundTag tag) {
       super.saveAdditional(tag);
       tag.putShort("BrewTime", (short) this.brewTime);
+      tag.putShort("BrewTimeTotal", (short) this.brewTimeTotal);
       if (brewingCurrently != null) {
          CompoundTag compoundTag = new CompoundTag();
          this.brewingCurrently.save(compoundTag);

@@ -131,6 +131,9 @@ public class DistillerBlockEntity extends BaseContainerBlockEntity implements Wo
          if (liquidSlotItem.isEmpty()) {
             entity.setItem(LIQUID_SLOT, remainder);
          }
+         entity.brewTime = recipe.get().getBrewTime();
+         entity.brewTimeTotal = entity.brewTime;
+         setChanged(level, pos, state);
       }
    }
 
@@ -183,6 +186,8 @@ public class DistillerBlockEntity extends BaseContainerBlockEntity implements Wo
       this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
       ContainerHelper.loadAllItems(tag, this.items);
       this.brewTime = tag.getShort("BrewTime");
+      this.brewTimeTotal = tag.contains("BrewTimeTotal") ? tag.getShort("BrewTimeTotal") : BrewingMachine.DISTILLER.defaultBrewTime();
+
       if (tag.contains("BrewingCurrently")) {
          CompoundTag compoundTag = (CompoundTag) tag.get("BrewingCurrently");
          this.brewingCurrently = ItemStack.of(compoundTag);
@@ -192,6 +197,7 @@ public class DistillerBlockEntity extends BaseContainerBlockEntity implements Wo
    protected void saveAdditional(CompoundTag tag) {
       super.saveAdditional(tag);
       tag.putShort("BrewTime", (short) this.brewTime);
+      tag.putShort("BrewTimeTotal", (short) this.brewTimeTotal);
       if (brewingCurrently != null) {
          CompoundTag compoundTag = new CompoundTag();
          this.brewingCurrently.save(compoundTag);

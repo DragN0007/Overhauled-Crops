@@ -36,6 +36,7 @@ import java.util.Optional;
 public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
    public NonNullList<ItemStack> items = NonNullList.withSize(5, ItemStack.EMPTY);
    int brewTime;
+   int brewTimeTotal;
    public static final int ADD_IN_SLOT = 0;
    public static final int GRAPE_SLOT = 1;
    public static final int GRAIN_SLOT = 2;
@@ -44,16 +45,18 @@ public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements W
    public ItemStack brewingCurrently = null;
 
    protected final ContainerData dataAccess = new ContainerData() {
-      public int get(int slot) {
-          if (slot == ADD_IN_SLOT || slot == GRAPE_SLOT || slot == GRAIN_SLOT) {
-              return WineBarrelBlockEntity.this.brewTime;
-          }
-          return 0;
+      public int get(int index) {
+         return switch (index) {
+            case 0 -> WineBarrelBlockEntity.this.brewTime;
+            case 1 -> WineBarrelBlockEntity.this.brewTimeTotal;
+            default -> 0;
+         };
       }
 
-      public void set(int i, int value) {
-         if (i == ADD_IN_SLOT || i == GRAPE_SLOT || i == GRAIN_SLOT) {
-           WineBarrelBlockEntity.this.brewTime = value;
+      public void set(int index, int value) {
+         switch (index) {
+            case 0 -> WineBarrelBlockEntity.this.brewTime = value;
+            case 1 -> WineBarrelBlockEntity.this.brewTimeTotal = value;
          }
       }
 
@@ -129,6 +132,7 @@ public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements W
             entity.setItem(LIQUID_SLOT, remainder);
          }
          entity.brewTime = recipe.get().getBrewTime();
+         entity.brewTimeTotal = entity.brewTime;
          setChanged(level, pos, state);
       }
    }
@@ -183,6 +187,7 @@ public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements W
       this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
       ContainerHelper.loadAllItems(tag, this.items);
       this.brewTime = tag.getShort("BrewTime");
+      this.brewTimeTotal = tag.contains("BrewTimeTotal") ? tag.getShort("BrewTimeTotal") : BrewingMachine.WINE_BARREL.defaultBrewTime();
       if (tag.contains("BrewingCurrently")) {
          CompoundTag compoundTag = (CompoundTag) tag.get("BrewingCurrently");
          this.brewingCurrently = ItemStack.of(compoundTag);
@@ -192,6 +197,7 @@ public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements W
    protected void saveAdditional(CompoundTag tag) {
       super.saveAdditional(tag);
       tag.putShort("BrewTime", (short) this.brewTime);
+      tag.putShort("BrewTimeTotal", (short) this.brewTimeTotal);
       if (brewingCurrently != null) {
          CompoundTag compoundTag = new CompoundTag();
          this.brewingCurrently.save(compoundTag);

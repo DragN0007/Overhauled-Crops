@@ -124,6 +124,9 @@ public class BrewingRecipe implements Recipe<Container> {
             }
             ItemStack result = ShapedRecipe.itemStackFromJson(GsonHelper.getAsJsonObject(json, "result"));
             int brewTime = GsonHelper.getAsInt(json, "brew_time", machine.defaultBrewTime());
+            if (brewTime < 1 || brewTime > Short.MAX_VALUE) {
+                throw new JsonSyntaxException("brew_time must be between 1 and " + Short.MAX_VALUE);
+            }
             return new BrewingRecipe(id, machine, inputs, result, brewTime);
         }
 

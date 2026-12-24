@@ -69,6 +69,10 @@ public class DistillerMenu extends AbstractContainerMenu {
         return this.containerData.get(0);
     }
 
+    public int getBrewingTotal() {
+        return this.containerData.get(1);
+    }
+
     @Override
     public ItemStack quickMoveStack(Player player, int slotId) {
         ItemStack itemStack = ItemStack.EMPTY;

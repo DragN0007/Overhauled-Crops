@@ -37,7 +37,7 @@ public class TeapotScreen extends AbstractContainerScreen<TeapotMenu> {
 
       int i1 = this.menu.getBrewingTicks();
       if (i1 > 0) {
-         int j1 = (int)(28.0F * (1.0F - (float)i1 / 400.0F));
+         int j1 = (int)(28.0F * (1.0F - (float)i1 / Math.max(1, this.menu.getBrewingTotal())));
          if (j1 > 0) {
             graphics.blit(LOCATION, i + 97, j + 16, 176, 0, 9, j1);
          }
