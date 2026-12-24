@@ -2,11 +2,14 @@
   "type": "dragncrops:wine_barrel",
   "brew_time": 12000,
   "inputs": {
+    "add_in": {
+      "tag": "forge:watermelons"
+    },
     "grain": {
       "item": "dragncrops:grain"
     },
     "grapes": {
-      "tag": "forge:watermelons"
+      "tag": "forge:grapes"
     },
     "liquid": {
       "tag": "forge:water"

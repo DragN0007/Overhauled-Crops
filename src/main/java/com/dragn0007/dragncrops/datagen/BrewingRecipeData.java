@@ -1,17 +1,45 @@
 package com.dragn0007.dragncrops.datagen;
 
+
+import com.dragn0007.dragncrops.CropOverhaul;
 import com.dragn0007.dragncrops.items.COItems;
 import com.dragn0007.dragncrops.util.COTags;
 import net.minecraft.data.recipes.FinishedRecipe;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraftforge.registries.ForgeRegistries;
 
+import java.util.Arrays;
+import java.util.List;
 import java.util.function.Consumer;
 
 import static com.dragn0007.dragncrops.datagen.compat.BrewingRecipeBuilder.brewing;
 import static com.dragn0007.dragncrops.recipe.BrewingMachine.*;
-
-
 public class BrewingRecipeData {
+
+    // fruit add-ins
+    private record Fruit (String name, TagKey<Item> tag) {}
+
+    private static final List<Fruit> FRUITS = List.of(
+            new Fruit("apple", COTags.Items.APPLES),
+            new Fruit("blackberry", COTags.Items.BLACKBERRIES),
+            new Fruit("blueberry", COTags.Items.BLUEBERRIES),
+            new Fruit("cantaloupe", COTags.Items.CANTALOUPES),
+            new Fruit("cherry", COTags.Items.CHERRIES),
+            new Fruit("cranberry", COTags.Items.CRANBERRIES),
+            new Fruit("crimsonberry", COTags.Items.CRIMSONBERRIES),
+            new Fruit("goldenberry", COTags.Items.GOLDENBERRIES),
+            new Fruit("grape", COTags.Items.GRAPES),
+            new Fruit("mango", COTags.Items.MANGOES),
+            new Fruit("melon", COTags.Items.HONEYDEWS),
+            new Fruit("plum", COTags.Items.PLUMS),
+            new Fruit("raspberry", COTags.Items.RASPBERRIES),
+            new Fruit("strawberry", COTags.Items.STRAWBERRIES),
+            new Fruit("watermelon", COTags.Items.WATERMELONS)
+    );
 
     public static void build(Consumer<FinishedRecipe> out) {
         teapot(out);
@@ -20,77 +48,99 @@ public class BrewingRecipeData {
         wineBarrel(out);
     }
 
-    // tea leaf + optional add-in
+    // tea leaf + (optional) fruit
     private static void teapot(Consumer<FinishedRecipe> out) {
-        brewing(TEAPOT, COItems.TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).save(out);
-        brewing(TEAPOT, COItems.APPLE_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.APPLES).save(out);
-        brewing(TEAPOT, COItems.BLACKBERRY_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.BLACKBERRIES).save(out);
-        brewing(TEAPOT, COItems.BLUEBERRY_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.BLUEBERRIES).save(out);
-        brewing(TEAPOT, COItems.CANTALOUPE_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.CANTALOUPES).save(out);
-        brewing(TEAPOT, COItems.CHERRY_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.CHERRIES).save(out);
-        brewing(TEAPOT, COItems.CRANBERRY_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.CRANBERRIES).save(out);
-        brewing(TEAPOT, COItems.CRIMSONBERRY_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.CRIMSONBERRIES).save(out);
-        brewing(TEAPOT, COItems.GOLDENBERRY_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.GOLDENBERRIES).save(out);
-        brewing(TEAPOT, COItems.GRAPE_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.GRAPES).save(out);
-        brewing(TEAPOT, COItems.MELON_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.HONEYDEWS).save(out);
-        brewing(TEAPOT, COItems.MANGO_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.MANGOES).save(out);
-        brewing(TEAPOT, COItems.PLUM_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.PLUMS).save(out);
-        brewing(TEAPOT, COItems.RASPBERRY_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.RASPBERRIES).save(out);
-        brewing(TEAPOT, COItems.STRAWBERRY_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.STRAWBERRIES).save(out);
-        brewing(TEAPOT, COItems.WATERMELON_TEA.get()).input("leaf", COTags.Items.TEA_LEAVES).input("add_in", COTags.Items.WATERMELONS).save(out);
+        brewing(TEAPOT, COItems.TEA.get())
+                .input("leaf", COTags.Items.TEA_LEAVES)
+                .save(out);
+
+        for (Fruit fruit : FRUITS) {
+        brewing(TEAPOT, drink(fruit.name() + "_tea"))
+                .input("leaf", COTags.Items.TEA_LEAVES)
+                .input("add_in", fruit.tag())
+                .save(out);
+
+        }
     }
 
-    // two ingredients + liquid ( milk / stock / bowl )
-    private static void pot(Consumer<FinishedRecipe> out) {
-        brewing(POT, COItems.VEGETABLE_CREAM_SOUP.get()).input("left", COTags.Items.VEGETABLES).input("right",  COTags.Items.VEGETABLES).input("liquid", COTags.Items.MILK).save(out);
-        brewing(POT, COItems.VEGETABLE_SOUP.get()).input("left", COTags.Items.VEGETABLES).input("right",  COTags.Items.VEGETABLES).input("liquid", COItems.STOCK.get()).save(out);
-        brewing(POT, COItems.MEAT_AND_VEGETABLE_CREAM_SOUP.get()).input("left", COTags.Items.VEGETABLES).input("right",  COTags.Items.RAW_MEATS).input("liquid", COTags.Items.MILK).save(out);
-        brewing(POT, COItems.MEAT_AND_VEGETABLE_STEW.get()).input("left", COTags.Items.VEGETABLES).input("right",  COTags.Items.RAW_MEATS).input("liquid", COItems.STOCK.get()).save(out);
-        brewing(POT, COItems.MUSHROOM_CREAM_SOUP.get()).input("left", COTags.Items.MUSHROOMS).input("right",  COTags.Items.MUSHROOMS).input("liquid", COTags.Items.MILK).save(out);
-        brewing(POT, COItems.MUSHROOM_SOUP.get()).input("left", COTags.Items.MUSHROOMS).input("right",  COTags.Items.MUSHROOMS).input("liquid", COItems.STOCK.get()).save(out);
-        brewing(POT, COItems.HERB_CREAM_SOUP.get()).input("left", COTags.Items.HERBS).input("right",  COTags.Items.HERBS).input("liquid", COTags.Items.MILK).save(out);
-        brewing(POT, COItems.HERB_SOUP.get()).input("left", COTags.Items.HERBS).input("right",  COTags.Items.HERBS).input("liquid", COItems.STOCK.get()).save(out);
-        brewing(POT, COItems.CREAM_SOUP.get()).input("left", COTags.Items.MILK).input("right",  COTags.Items.MILK).input("liquid", COItems.STOCK.get()).save(out);
-        brewing(POT, COItems.MEAT_FRIED_RICE.get()).input("left", COTags.Items.RICE).input("right",  COTags.Items.RAW_MEATS).input("liquid", Items.BOWL).save(out);
-        brewing(POT, COItems.VEGETABLE_FRIED_RICE.get()).input("left", COTags.Items.RICE).input("right",  COTags.Items.VEGETABLES).input("liquid", Items.BOWL).save(out);
-        brewing(POT, COItems.EGG_FRIED_RICE.get()).input("left", COTags.Items.RICE).input("right",  COTags.Items.VEGETABLES).input("liquid", Items.BOWL).save(out);
-        brewing(POT, COItems.RICE_PUDDING.get()).input("left", COTags.Items.RICE).input("right",  COTags.Items.RICE).input("liquid", COTags.Items.MILK).save(out);
-    }
-
-    // fruit add-in + mash + water ( water isn't used up )
+    // fruit + mash + water
     private static void distiller(Consumer<FinishedRecipe> out) {
-        brewing(DISTILLER, COItems.APPLE_MOONSHINE.get()).input("add_in", COTags.Items.APPLES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.BLACKBERRY_MOONSHINE.get()).input("add_in", COTags.Items.BLACKBERRIES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.BLUEBERRY_MOONSHINE.get()).input("add_in", COTags.Items.BLUEBERRIES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.CANTALOUPE_MOONSHINE.get()).input("add_in", COTags.Items.CANTALOUPES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.CHERRY_MOONSHINE.get()).input("add_in", COTags.Items.CHERRIES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.CRIMSONBERRY_MOONSHINE.get()).input("add_in", COTags.Items.CRIMSONBERRIES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.GOLDENBERRY_MOONSHINE.get()).input("add_in", COTags.Items.GOLDENBERRIES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.MELON_MOONSHINE.get()).input("add_in", COTags.Items.HONEYDEWS).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.MANGO_MOONSHINE.get()).input("add_in", COTags.Items.MANGOES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.PLUM_MOONSHINE.get()).input("add_in", COTags.Items.PLUMS).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.RASPBERRY_MOONSHINE.get()).input("add_in", COTags.Items.RASPBERRIES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.STRAWBERRY_MOONSHINE.get()).input("add_in", COTags.Items.STRAWBERRIES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.WATERMELON_MOONSHINE.get()).input("add_in", COTags.Items.WATERMELONS).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
-        brewing(DISTILLER, COItems.GRAPE_MOONSHINE.get()).input("add_in", COTags.Items.GRAPES).input("mash", COItems.MASH.get()).input("liquid", COTags.Items.WATER).save(out);
+        for(Fruit fruit : FRUITS) {
+            brewing(DISTILLER, drink(fruit.name() + "_moonshine"))
+                    .input("add_in", fruit.tag())
+                    .input("mash", COItems.MASH.get())
+                    .input("liquid", COTags.Items.WATER)
+                    .save(out);
+        }
     }
 
-    // grapes + grain + water + optional fruit add-in ( water isn't used up )
+    // grapes + grain + water + (optional) fruit
     private static void wineBarrel(Consumer<FinishedRecipe> out) {
-        brewing(WINE_BARREL, COItems.GRAPE_WINE.get()).input("grapes", COTags.Items.GRAPES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.APPLE_WINE.get()).input("grapes", COTags.Items.APPLES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.BLACKBERRY_WINE.get()).input("grapes", COTags.Items.BLACKBERRIES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.BLUEBERRY_WINE.get()).input("grapes", COTags.Items.BLUEBERRIES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.CANTALOUPE_WINE.get()).input("grapes", COTags.Items.CANTALOUPES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.CHERRY_WINE.get()).input("grapes", COTags.Items.CHERRIES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.CRANBERRY_WINE.get()).input("grapes", COTags.Items.CRANBERRIES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.CRIMSONBERRY_WINE.get()).input("grapes", COTags.Items.CRIMSONBERRIES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.GOLDENBERRY_WINE.get()).input("grapes", COTags.Items.GOLDENBERRIES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.MELON_WINE.get()).input("grapes", COTags.Items.HONEYDEWS).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.MANGO_WINE.get()).input("grapes", COTags.Items.MANGOES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.PLUM_WINE.get()).input("grapes", COTags.Items.PLUMS).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.RASPBERRY_WINE.get()).input("grapes", COTags.Items.RASPBERRIES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.STRAWBERRY_WINE.get()).input("grapes", COTags.Items.STRAWBERRIES).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
-        brewing(WINE_BARREL, COItems.WATERMELON_WINE.get()).input("grapes", COTags.Items.WATERMELONS).input("grain", COItems.GRAIN.get()).input("liquid",  COTags.Items.WATER).save(out);
+        brewing(WINE_BARREL, COItems.GRAPE_WINE.get())
+                .input("grapes", COTags.Items.GRAPES)
+                .input("grain", COItems.GRAIN.get())
+                .input("liquid", COTags.Items.WATER)
+                .save(out);
+
+        for (Fruit fruit : FRUITS) {
+            if (fruit.name().equals("grape")) continue; // the grapes are already in every wine
+
+            brewing(WINE_BARREL, drink(fruit.name() + "_wine"))
+                    .input ("add_in", fruit.tag())
+                    .input("grapes", COTags.Items.GRAPES)
+                    .input("grain", COItems.GRAIN.get())
+                    .input("liquid", COTags.Items.WATER)
+                    .save(out);
+        }
     }
+
+    // two ingredients + a liquid
+    private static void pot(Consumer<FinishedRecipe> out) {
+        Ingredient veg = Ingredient.of(COTags.Items.VEGETABLES);
+        Ingredient meat = Ingredient.of(COTags.Items.RAW_MEATS);
+        Ingredient mushroom = Ingredient.of(COTags.Items.MUSHROOMS);
+        Ingredient herb = Ingredient.of(COTags.Items.HERBS);
+        Ingredient rice = Ingredient.of(COTags.Items.RICE);
+        Ingredient egg = Ingredient.of(COTags.Items.EGG);
+        Ingredient milk = Ingredient.of(COTags.Items.MILK);
+        Ingredient stock = Ingredient.of(COItems.STOCK.get());
+        Ingredient bowl = Ingredient.of(Items.BOWL);
+
+        // milk-based
+        pot(out, COItems.VEGETABLE_CREAM_SOUP.get(), veg, veg, milk);
+        pot(out, COItems.MEAT_AND_VEGETABLE_CREAM_SOUP.get(), veg, meat, milk);
+        pot(out, COItems.MUSHROOM_CREAM_SOUP.get(), mushroom, mushroom, milk);
+        pot(out, COItems.HERB_CREAM_SOUP.get(), herb, herb, milk);
+        pot(out, COItems.RICE_PUDDING.get(), rice, rice, milk);
+
+        // stock-based
+        pot(out, COItems.VEGETABLE_SOUP.get(), veg, veg, stock);
+        pot(out, COItems.MEAT_AND_VEGETABLE_STEW.get(), veg, meat, stock);
+        pot(out, COItems.MUSHROOM_SOUP.get(), mushroom, mushroom, stock);
+        pot(out, COItems.HERB_SOUP.get(), herb, herb, stock);
+        pot(out, COItems.CREAM_SOUP.get(), milk, milk, stock);
+
+        // bowl-based?
+        pot(out, COItems.MEAT_FRIED_RICE.get(), rice, meat, bowl);
+        pot(out, COItems.VEGETABLE_FRIED_RICE.get(), rice, veg, bowl);
+        pot(out, COItems.EGG_FRIED_RICE.get(), rice, egg, bowl);
+    }
+
+    private static void pot(Consumer<FinishedRecipe> out, Item result, Ingredient left, Ingredient right, Ingredient liquid) {
+        brewing(POT, result)
+                .input("left", left)
+                .input("right", right)
+                .input("liquid", liquid)
+                .save(out);
+    }
+
+    // find drink by name; detect typos
+    private static Item drink(String name) {
+        Item item = ForgeRegistries.ITEMS.getValue(new ResourceLocation(CropOverhaul.MODID, name));
+        if (item == null || item == Items.AIR) {
+            throw new IllegalArgumentException("No item called dragncrops:" + name);
+        }
+        return item;
+    }
+
 }

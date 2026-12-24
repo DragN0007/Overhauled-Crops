@@ -34,6 +34,7 @@ import java.util.Optional;
 public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
    public NonNullList<ItemStack> items = NonNullList.withSize(4, ItemStack.EMPTY);
    int brewTime;
+   int brewTimeTotal;
    public static final int INGREDIENT_SLOT_LEFT = 0;
    public static final int INGREDIENT_SLOT_RIGHT = 1;
    public static final int OUTPUT_SLOT = 2;
@@ -48,6 +49,14 @@ public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyC
             default -> 0;
          };
       }
+
+      public void set(int index, int value) {
+         switch (index) {
+            case 0 -> PotBlockEntity.this.brewTime = value;
+            case 1 -> PotBlockEntity.this.brewTimeTotal = value;
+         }
+      }
+
       public int getCount() {
          return 2;
       }

@@ -115,7 +115,10 @@ dependencies {
     implementation fg.deobf("curse.maven:legendary-survival-overhaul-840254:7278266")
     implementation fg.deobf("curse.maven:serene-seasons-291874:6398227")
     implementation fg.deobf("curse.maven:glitchcore-955399:5787839")
-//    implementation fg.deobf("curse.maven:ecliptic-seasons-1118306:9317849")
+    // ecliptic seasons crashes during datagen, so leave it out when running runData
+    if (!gradle.startParameter.taskNames.any { it.toLowerCase().contains('rundata') }) {
+        implementation fg.deobf("curse.maven:ecliptic-seasons-1118306:9317849")
+    }
 
     implementation fg.deobf("curse.maven:jade-324717:5876199")
     implementation fg.deobf("curse.maven:xaeros-minimap-263420:6012833")
