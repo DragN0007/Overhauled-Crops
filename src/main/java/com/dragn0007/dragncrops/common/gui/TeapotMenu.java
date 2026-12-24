@@ -33,7 +33,7 @@ public class TeapotMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(this.container, TeapotBlockEntity.LEAF_SLOT, 79, 17) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COItems.TEA_LEAF.get());
+                return itemStack.is(COTags.Items.TEA_LEAVES);
             }
         });
         this.addSlot(new Slot(this.container, TeapotBlockEntity.OUTPUT_SLOT, 79, 58) {

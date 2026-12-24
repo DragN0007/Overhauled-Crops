@@ -21,10 +21,13 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraftforge.common.util.LazyOptional;
+import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import javax.swing.plaf.basic.BasicComboBoxUI;
 
 public class DistillerBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
    public NonNullList<ItemStack> items = NonNullList.withSize(4, ItemStack.EMPTY);
@@ -34,6 +37,8 @@ public class DistillerBlockEntity extends BaseContainerBlockEntity implements Wo
    public static final int OUTPUT_SLOT = 2;
    public static final int LIQUID_SLOT = 3;
    public ItemStack brewingCurrently = null;
+
+   private LazyOptional<IItemHandler> lazyItemHandler = LazyOptional.empty();
 
    protected final ContainerData dataAccess = new ContainerData() {
       public int get(int slot) {

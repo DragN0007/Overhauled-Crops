@@ -3,6 +3,8 @@ package com.dragn0007.dragncrops.blocks.custom.entity;
 import com.dragn0007.dragncrops.blocks.COBlockEntities;
 import com.dragn0007.dragncrops.common.gui.TeapotMenu;
 import com.dragn0007.dragncrops.items.COItems;
+import com.dragn0007.dragncrops.recipe.BrewingMachine;
+import com.dragn0007.dragncrops.recipe.BrewingRecipe;
 import com.dragn0007.dragncrops.util.COTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,6 +29,7 @@ import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
 
 public class TeapotBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
    public NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
@@ -104,56 +107,26 @@ public class TeapotBlockEntity extends BaseContainerBlockEntity implements World
             setChanged(level, pos, state);
          }
       } else if (entity.brewTime <= 0) {
-         if (!leafSlotItem.isEmpty()) {
-            if (addInSlotItem.is(COTags.Items.APPLES)) {
-               potentialOutput = COItems.APPLE_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.BLACKBERRY.get())) {
-               potentialOutput = COItems.BLACKBERRY_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.BLUEBERRY.get())) {
-               potentialOutput = COItems.BLUEBERRY_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CANTALOUPE_SLICE.get())) {
-               potentialOutput = COItems.CANTALOUPE_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CHERRIES.get())) {
-               potentialOutput = COItems.CHERRY_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CRANBERRY.get())) {
-               potentialOutput = COItems.CRANBERRY_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CRIMSONBERRY.get())) {
-               potentialOutput = COItems.CRIMSONBERRY_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.GOLDENBERRIES.get())) {
-               potentialOutput = COItems.GOLDENBERRY_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.GRAPES.get())) {
-               potentialOutput = COItems.GRAPE_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.HONEYDEW_SLICE.get())) {
-               potentialOutput = COItems.MELON_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.MANGO.get())) {
-               potentialOutput = COItems.MANGO_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.PLUM.get())) {
-               potentialOutput = COItems.PLUM_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.RASPBERRY.get())) {
-               potentialOutput = COItems.RASPBERRY_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.STRAWBERRY.get())) {
-               potentialOutput = COItems.STRAWBERRY_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.is(Items.MELON_SLICE)) {
-               potentialOutput = COItems.WATERMELON_TEA.get().getDefaultInstance();
-            } else if (addInSlotItem.isEmpty()) {
-               potentialOutput = COItems.TEA.get().getDefaultInstance();
-            }
-         }
+         // find teapot recipe that matches
+          Optional<BrewingRecipe> recipe = level.getRecipeManager()
+                  .getRecipeFor(BrewingMachine.TEAPOT.type(), entity, level);
+          if (recipe.isEmpty()) {
+             return;
+          }
+          potentialOutput = recipe.get().assemble(entity, level.registryAccess());
 
-         if ((potentialOutput == null) || (!outputSlotItem.isEmpty() && !potentialOutput.is(outputSlotItem.getItem())) || (outputSlotItem.getCount() == outputSlotItem.getMaxStackSize())) {
-            return;
-         }
+          if ((!outputSlotItem.isEmpty() && !ItemStack.isSameItemSameTags(potentialOutput, outputSlotItem)) || (outputSlotItem.getCount() >= outputSlotItem.getMaxStackSize())) {
+             return;
+          }
 
-         entity.brewingCurrently = potentialOutput;
+          entity.brewingCurrently = potentialOutput;
 
-         if (addInSlotItem.is(COTags.Items.BREWING_ADD_INS)) {
-            leafSlotItem.shrink(1);
-            addInSlotItem.shrink(1);
-         } else if (addInSlotItem.isEmpty()) {
-            leafSlotItem.shrink(1);
-         }
-         entity.brewTime = 400;
-         setChanged(level, pos, state);
+          leafSlotItem.shrink(1);
+          if (!addInSlotItem.isEmpty()) {
+             addInSlotItem.shrink(1);
+          }
+          entity.brewTime = recipe.get().getBrewTime();
+          setChanged(level, pos, state);
       }
    }
 
@@ -176,7 +149,7 @@ public class TeapotBlockEntity extends BaseContainerBlockEntity implements World
       @Override
       public boolean isItemValid(int slot, @NotNull ItemStack stack) {
          return switch (slot) {
-            case LEAF_SLOT -> stack.getItem() == COItems.TEA_LEAF.get();
+            case LEAF_SLOT -> stack.is(COTags.Items.TEA_LEAVES);
             case OUTPUT_SLOT -> false;
             case ADD_IN_SLOT -> stack.is(COTags.Items.FRUITS);
             default -> super.isItemValid(slot, stack);
