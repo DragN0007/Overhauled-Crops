@@ -1,0 +1,18 @@
+{
+  "type": "dragncrops:wine_barrel",
+  "brew_time": 12000,
+  "inputs": {
+    "grain": {
+      "item": "dragncrops:grain"
+    },
+    "grapes": {
+      "tag": "forge:blackberries"
+    },
+    "liquid": {
+      "tag": "forge:water"
+    }
+  },
+  "result": {
+    "item": "dragncrops:blackberry_wine"
+  }
+}

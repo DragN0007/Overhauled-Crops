@@ -1,0 +1,12 @@
+{
+  "type": "dragncrops:teapot",
+  "brew_time": 400,
+  "inputs": {
+    "leaf": {
+      "tag": "forge:tea_leaves"
+    }
+  },
+  "result": {
+    "item": "dragncrops:tea"
+  }
+}

@@ -57,7 +57,7 @@ public class WineBarrelMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(this.container, WineBarrelBlockEntity.LIQUID_SLOT, 17, 17) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COTags.Items.WATER);
+                return WineBarrelBlockEntity.isWater(itemStack);
             }
         });
 

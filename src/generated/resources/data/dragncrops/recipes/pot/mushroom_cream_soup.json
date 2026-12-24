@@ -1,0 +1,18 @@
+{
+  "type": "dragncrops:pot",
+  "brew_time": 400,
+  "inputs": {
+    "left": {
+      "tag": "forge:mushrooms"
+    },
+    "liquid": {
+      "tag": "forge:milk"
+    },
+    "right": {
+      "tag": "forge:mushrooms"
+    }
+  },
+  "result": {
+    "item": "dragncrops:mushroom_cream_soup"
+  }
+}

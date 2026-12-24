@@ -2,7 +2,10 @@ package com.dragn0007.dragncrops.blocks.custom.entity;
 
 import com.dragn0007.dragncrops.blocks.COBlockEntities;
 import com.dragn0007.dragncrops.common.gui.DistillerMenu;
+import com.dragn0007.dragncrops.datagen.compat.BrewingRecipeBuilder;
 import com.dragn0007.dragncrops.items.COItems;
+import com.dragn0007.dragncrops.recipe.BrewingMachine;
+import com.dragn0007.dragncrops.recipe.BrewingRecipe;
 import com.dragn0007.dragncrops.util.COTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,6 +21,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -28,10 +33,12 @@ import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
 import javax.swing.plaf.basic.BasicComboBoxUI;
+import java.util.Optional;
 
 public class DistillerBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
    public NonNullList<ItemStack> items = NonNullList.withSize(4, ItemStack.EMPTY);
    int brewTime;
+   int brewTimeTotal;
    public static final int ADD_IN_SLOT = 0;
    public static final int MASH_SLOT = 1;
    public static final int OUTPUT_SLOT = 2;
@@ -41,22 +48,24 @@ public class DistillerBlockEntity extends BaseContainerBlockEntity implements Wo
    private LazyOptional<IItemHandler> lazyItemHandler = LazyOptional.empty();
 
    protected final ContainerData dataAccess = new ContainerData() {
-      public int get(int slot) {
-          if (slot == ADD_IN_SLOT || slot == MASH_SLOT) {
-              return DistillerBlockEntity.this.brewTime;
-          }
-          return 0;
-      }
+     public int get(int index) {
+        return switch (index) {
+           case 0 -> DistillerBlockEntity.this.brewTime;
+           case 1 -> DistillerBlockEntity.this.brewTimeTotal;
+           default -> 0;
+        };
+     }
 
-      public void set(int i, int value) {
-         if (i == ADD_IN_SLOT || i == MASH_SLOT) {
-           DistillerBlockEntity.this.brewTime = value;
-         }
-      }
+     public void set(int index, int value) {
+        switch (index) {
+           case 0 -> DistillerBlockEntity.this.brewTime = value;
+           case 1 -> DistillerBlockEntity.this.brewTimeTotal = value;
+        }
+     }
 
-      public int getCount() {
-         return 2;
-      }
+     public int getCount() {
+        return  2;
+     }
    };
 
    public DistillerBlockEntity(BlockPos pos, BlockState state) {
@@ -100,60 +109,46 @@ public class DistillerBlockEntity extends BaseContainerBlockEntity implements Wo
             setChanged(level, pos, state);
          }
       } else if (entity.brewTime <= 0) {
-         if (!addInSlotItem.isEmpty() && !grainSlotItem.isEmpty() && !liquidSlotItem.isEmpty()) {
-            if (addInSlotItem.is(COTags.Items.APPLES)) {
-               potentialOutput = COItems.APPLE_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.BLACKBERRY.get())) {
-               potentialOutput = COItems.BLACKBERRY_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.BLUEBERRY.get())) {
-               potentialOutput = COItems.BLUEBERRY_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CANTALOUPE_SLICE.get())) {
-               potentialOutput = COItems.CANTALOUPE_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CHERRIES.get())) {
-               potentialOutput = COItems.CHERRY_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CRANBERRY.get())) {
-               potentialOutput = COItems.CRANBERRY_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CRIMSONBERRY.get())) {
-               potentialOutput = COItems.CRIMSONBERRY_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.GOLDENBERRIES.get())) {
-               potentialOutput = COItems.GOLDENBERRY_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.HONEYDEW_SLICE.get())) {
-               potentialOutput = COItems.MELON_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.MANGO.get())) {
-               potentialOutput = COItems.MANGO_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.PLUM.get())) {
-               potentialOutput = COItems.PLUM_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.RASPBERRY.get())) {
-               potentialOutput = COItems.RASPBERRY_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.STRAWBERRY.get())) {
-               potentialOutput = COItems.STRAWBERRY_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(Items.MELON_SLICE)) {
-               potentialOutput = COItems.WATERMELON_MOONSHINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.GRAPES.get())) {
-               potentialOutput = COItems.GRAPE_MOONSHINE.get().getDefaultInstance();
-            }
+         Optional<BrewingRecipe> recipe = level.getRecipeManager()
+                 .getRecipeFor(BrewingMachine.DISTILLER.type(), entity, level);
+         if (recipe.isEmpty()) {
+            return;
          }
+         potentialOutput = recipe.get().assemble(entity, level.registryAccess());
 
-         if ((potentialOutput == null) || (!outputSlotItem.isEmpty() && !potentialOutput.is(outputSlotItem.getItem())) || (outputSlotItem.getCount() == outputSlotItem.getMaxStackSize())) {
+         if ((!outputSlotItem.isEmpty() && !ItemStack.isSameItemSameTags(potentialOutput, outputSlotItem)) || (outputSlotItem.getCount() >= outputSlotItem.getMaxStackSize())) {
             return;
          }
 
          entity.brewingCurrently = potentialOutput;
-         ItemStack remainder = liquidSlotItem.getCraftingRemainingItem();
 
-         if (addInSlotItem.is(COTags.Items.BREWING_ADD_INS)) {
+         if (!addInSlotItem.isEmpty()) {
             addInSlotItem.shrink(1);
-            grainSlotItem.shrink(1);
-            if (liquidSlotItem.isEmpty())
-               entity.setItem(LIQUID_SLOT, remainder);
-         } else if (addInSlotItem.isEmpty()) {
-            grainSlotItem.shrink(1);
-            if (liquidSlotItem.isEmpty())
-               entity.setItem(LIQUID_SLOT, remainder);
          }
-         entity.brewTime = 12000;
-         setChanged(level, pos, state);
+         grainSlotItem.shrink(1);
+         ItemStack remainder = emptyContainerOf(liquidSlotItem);
+         liquidSlotItem.shrink(1);
+         if (liquidSlotItem.isEmpty()) {
+            entity.setItem(LIQUID_SLOT, remainder);
+         }
       }
+   }
+
+   private static ItemStack emptyContainerOf(ItemStack liquid) {
+      if (liquid.hasCraftingRemainingItem()) {
+         return liquid.getCraftingRemainingItem();
+      }
+      if (liquid.is(Items.POTION)) {
+         return new ItemStack(Items.GLASS_BOTTLE);
+      }
+      return ItemStack.EMPTY;
+   }
+
+   public static boolean isWater(ItemStack stack) {
+      if (!stack.is(COTags.Items.WATER)) {
+         return false;
+      }
+      return !stack.is(Items.POTION) || PotionUtils.getPotion(stack) == Potions.WATER;
    }
 
    public final ItemStackHandler itemHandler = new ItemStackHandler(3) {
@@ -171,7 +166,7 @@ public class DistillerBlockEntity extends BaseContainerBlockEntity implements Wo
             case ADD_IN_SLOT -> stack.is(COTags.Items.BREWING_ADD_INS);
             case MASH_SLOT -> stack.is(COItems.MASH.get());
             case OUTPUT_SLOT -> false;
-            case LIQUID_SLOT -> stack.is(COTags.Items.WATER);
+            case LIQUID_SLOT -> isWater(stack);
             default -> super.isItemValid(slot, stack);
          };
       }

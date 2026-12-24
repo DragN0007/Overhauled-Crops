@@ -1,0 +1,18 @@
+{
+  "type": "dragncrops:wine_barrel",
+  "brew_time": 12000,
+  "inputs": {
+    "grain": {
+      "item": "dragncrops:grain"
+    },
+    "grapes": {
+      "tag": "forge:crimsonberries"
+    },
+    "liquid": {
+      "tag": "forge:water"
+    }
+  },
+  "result": {
+    "item": "dragncrops:crimsonberry_wine"
+  }
+}
