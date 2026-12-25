@@ -56,9 +56,6 @@ public class CORecipeMaker extends RecipeProvider implements IConditionBuilder {
             "apple", "blackberry", "blueberry", "cherry", "cranberry", "raspberry", "strawberry",
             "plum", "crimsonberry", "goldenberry");
 
-    // tarts that use the fruit, not jam
-    private static final Set<String> TARTS_MADE_FROM_FRUIT = Set.of("crimsonberry", "goldenberry", "grape");
-
     @Override
     public void buildRecipes(Consumer<FinishedRecipe> out) {
         BrewingRecipeData.build(out);
@@ -388,8 +385,7 @@ public class CORecipeMaker extends RecipeProvider implements IConditionBuilder {
             sugary(out, item(name + "_candy"), fruit.ingredient(), sugar());
 
             // tart
-            Ingredient filling = TARTS_MADE_FROM_FRUIT.contains(name) ? fruit.ingredient() : jam;
-            sugary(out, item(name + "_tart"), filling, sugar(), Ingredient.of(COTags.Items.FLOUR));
+            sugary(out, item(name + "_tart"), jam, sugar(), Ingredient.of(COTags.Items.FLOUR));
 
             // gelatin
             sugary(out, item(name + "_gelatin"), jam, fruit.ingredient(), sugar(), sugar());
