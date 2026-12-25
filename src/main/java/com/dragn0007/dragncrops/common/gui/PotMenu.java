@@ -34,33 +34,25 @@ public class PotMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(this.container, PotBlockEntity.INGREDIENT_SLOT_LEFT, 56, 24) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COTags.Items.VEGETABLES) || itemStack.is(COTags.Items.RAW_MEATS) ||
-                                itemStack.is(COTags.Items.RICE) ||
-                                itemStack.is(COTags.Items.EGG) ||
-                                itemStack.is(COTags.Items.MILK) ||
-                                itemStack.is(COTags.Items.MUSHROOMS);
+                return PotBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, PotBlockEntity.INGREDIENT_SLOT_RIGHT, 102, 24) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COTags.Items.VEGETABLES) || itemStack.is(COTags.Items.RAW_MEATS) ||
-                        itemStack.is(COTags.Items.RICE) ||
-                        itemStack.is(COTags.Items.EGG) ||
-                        itemStack.is(COTags.Items.MILK) ||
-                        itemStack.is(COTags.Items.MUSHROOMS);
+                return PotBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, PotBlockEntity.OUTPUT_SLOT, 79, 58) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return false;
+                return PotBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, PotBlockEntity.LIQUID_SLOT, 17, 17) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COItems.STOCK.get()) || itemStack.is(Items.BOWL) || itemStack.is(COTags.Items.MILK);
+                return PotBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
 

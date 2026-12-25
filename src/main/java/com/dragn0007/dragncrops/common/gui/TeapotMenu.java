@@ -1,7 +1,6 @@
 package com.dragn0007.dragncrops.common.gui;
 
 import com.dragn0007.dragncrops.blocks.custom.entity.TeapotBlockEntity;
-import com.dragn0007.dragncrops.items.COItems;
 import com.dragn0007.dragncrops.util.COTags;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.Container;
@@ -33,19 +32,19 @@ public class TeapotMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(this.container, TeapotBlockEntity.LEAF_SLOT, 79, 17) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COTags.Items.TEA_LEAVES);
+                return TeapotBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, TeapotBlockEntity.OUTPUT_SLOT, 79, 58) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return false;
+                return TeapotBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, TeapotBlockEntity.ADD_IN_SLOT, 17, 17) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COTags.Items.BREWING_ADD_INS);
+                return TeapotBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
 

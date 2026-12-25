@@ -33,25 +33,25 @@ public class DistillerMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(this.container, DistillerBlockEntity.ADD_IN_SLOT, 56, 24) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COTags.Items.BREWING_ADD_INS);
+                return DistillerBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, DistillerBlockEntity.MASH_SLOT, 102, 24) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COItems.MASH.get());
+                return DistillerBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, DistillerBlockEntity.OUTPUT_SLOT, 79, 58) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return false;
+                return DistillerBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, DistillerBlockEntity.LIQUID_SLOT, 17, 17) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return DistillerBlockEntity.isWater(itemStack);
+                return DistillerBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
 

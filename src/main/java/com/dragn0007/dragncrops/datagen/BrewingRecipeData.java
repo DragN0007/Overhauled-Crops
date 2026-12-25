@@ -12,12 +12,12 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 
 import static com.dragn0007.dragncrops.datagen.compat.BrewingRecipeBuilder.brewing;
 import static com.dragn0007.dragncrops.recipe.BrewingMachine.*;
+
 public class BrewingRecipeData {
 
     // fruit add-ins

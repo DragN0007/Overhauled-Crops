@@ -33,31 +33,31 @@ public class WineBarrelMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(this.container, WineBarrelBlockEntity.GRAPE_SLOT, 79, 17) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COItems.GRAPES.get());
+                return WineBarrelBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, WineBarrelBlockEntity.GRAIN_SLOT, 102, 24) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COItems.GRAIN.get());
+                return WineBarrelBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, WineBarrelBlockEntity.ADD_IN_SLOT, 56, 24) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COTags.Items.BREWING_ADD_INS);
+                return WineBarrelBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, WineBarrelBlockEntity.OUTPUT_SLOT, 79, 58) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return false;
+                return WineBarrelBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
         this.addSlot(new Slot(this.container, WineBarrelBlockEntity.LIQUID_SLOT, 17, 17) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return WineBarrelBlockEntity.isWater(itemStack);
+                return WineBarrelBlockEntity.accepts(getContainerSlot(), itemStack);
             }
         });
 
