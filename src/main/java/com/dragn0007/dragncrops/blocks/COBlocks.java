@@ -3,7 +3,10 @@ package com.dragn0007.dragncrops.blocks;
 import com.dragn0007.dragncrops.CropOverhaul;
 import com.dragn0007.dragncrops.blocks.crop.*;
 import com.dragn0007.dragncrops.blocks.crop.base.WildCropBlock;
-import com.dragn0007.dragncrops.blocks.custom.crafting.*;
+import com.dragn0007.dragncrops.blocks.custom.crafting.DistillerBlock;
+import com.dragn0007.dragncrops.blocks.custom.crafting.PotBlock;
+import com.dragn0007.dragncrops.blocks.custom.crafting.TeapotBlock;
+import com.dragn0007.dragncrops.blocks.custom.crafting.WineBarrelBlock;
 import com.dragn0007.dragncrops.blocks.custom.food.*;
 import com.dragn0007.dragncrops.blocks.pixel_placement.util.PixelPlacer;
 import com.dragn0007.dragncrops.blocks.pixel_placement.util.PixelPlacerContainer;
@@ -299,67 +302,95 @@ public class COBlocks {
     public static final RegistryObject<Block> CANNED_BEEF = registerBlockWithoutItem("canned_beef", CanBlock::new);
     public static final RegistryObject<Block> CANNED_MUSHROOMS = registerBlockWithoutItem("canned_mushrooms", CanBlock::new);
 
-    public static final RegistryObject<Block> UNFERMENTED_PICKLES = registerBlockWithoutItem("unfermented_pickles", UnfermentedPickles::new);
+    public static final RegistryObject<Block> UNFERMENTED_PICKLES = registerBlockWithoutItem("unfermented_pickles",
+            () -> new FermentingBlock(FermentingBlock.PICKLES_SHAPE, () -> COBlocks.FERMENTED_PICKLES.get()));
     public static final RegistryObject<Block> FERMENTED_PICKLES = registerBlockWithoutItem("fermented_pickles", JarBlock::new);
     public static final RegistryObject<Block> STOCK = registerBlockWithoutItem("stock", JarBlock::new);
     public static final RegistryObject<Block> VEGETABLE_SOUP = registerBlockWithoutItem("vegetable_soup", JarBlock::new);
     public static final RegistryObject<Block> MEAT_AND_VEGETABLE_STEW = registerBlockWithoutItem("meat_and_vegetable_stew", JarBlock::new);
 
-    public static final RegistryObject<Block> FRUIT_PASTE = registerBlockWithoutItem("fruit_paste", UndriedFruitJerky::new);
+    public static final RegistryObject<Block> FRUIT_PASTE = registerBlockWithoutItem("fruit_paste",
+            () -> new DryingBlock(() -> COBlocks.DRIED_FRUIT_JERKY.get()));
     public static final RegistryObject<Block> DRIED_FRUIT_JERKY = registerBlockWithoutItem("fruit_jerky", DriedBlock::new);
-    public static final RegistryObject<Block> MUSHROOM_PASTE = registerBlockWithoutItem("mushroom_paste", UndriedMushroomJerky::new);
+    public static final RegistryObject<Block> MUSHROOM_PASTE = registerBlockWithoutItem("mushroom_paste",
+            () -> new DryingBlock(() -> COBlocks.DRIED_MUSHROOM_JERKY.get()));
     public static final RegistryObject<Block> DRIED_MUSHROOM_JERKY = registerBlockWithoutItem("mushroom_jerky", DriedBlock::new);
 
-    public static final RegistryObject<Block> BEEF_SAUSAGE = registerBlockWithoutItem("beef_sausage", UndriedBeefSausage::new);
+    public static final RegistryObject<Block> BEEF_SAUSAGE = registerBlockWithoutItem("beef_sausage",
+            () -> new DryingBlock(() -> COBlocks.DRIED_BEEF_SAUSAGE.get()));
     public static final RegistryObject<Block> DRIED_BEEF_SAUSAGE = registerBlockWithoutItem("dried_beef_sausage", DriedBlock::new);
-    public static final RegistryObject<Block> CHICKEN_SAUSAGE = registerBlockWithoutItem("chicken_sausage", UndriedChickenSausage::new);
+    public static final RegistryObject<Block> CHICKEN_SAUSAGE = registerBlockWithoutItem("chicken_sausage",
+            () -> new DryingBlock(() -> COBlocks.DRIED_CHICKEN_SAUSAGE.get()));
     public static final RegistryObject<Block> DRIED_CHICKEN_SAUSAGE = registerBlockWithoutItem("dried_chicken_sausage", DriedBlock::new);
-    public static final RegistryObject<Block> PORK_SAUSAGE = registerBlockWithoutItem("pork_sausage", UndriedPorkSausage::new);
+    public static final RegistryObject<Block> PORK_SAUSAGE = registerBlockWithoutItem("pork_sausage",
+            () -> new DryingBlock(() -> COBlocks.DRIED_PORK_SAUSAGE.get()));
     public static final RegistryObject<Block> DRIED_PORK_SAUSAGE = registerBlockWithoutItem("dried_pork_sausage", DriedBlock::new);
-    public static final RegistryObject<Block> MUTTON_SAUSAGE = registerBlockWithoutItem("mutton_sausage", UndriedMuttonSausage::new);
+    public static final RegistryObject<Block> MUTTON_SAUSAGE = registerBlockWithoutItem("mutton_sausage",
+            () -> new DryingBlock(() -> COBlocks.DRIED_MUTTON_SAUSAGE.get()));
     public static final RegistryObject<Block> DRIED_MUTTON_SAUSAGE = registerBlockWithoutItem("dried_mutton_sausage", DriedBlock::new);
-    public static final RegistryObject<Block> FISH_SAUSAGE = registerBlockWithoutItem("fish_sausage", UndriedFishSausage::new);
+    public static final RegistryObject<Block> FISH_SAUSAGE = registerBlockWithoutItem("fish_sausage",
+            () -> new DryingBlock(() -> COBlocks.DRIED_FISH_SAUSAGE.get()));
     public static final RegistryObject<Block> DRIED_FISH_SAUSAGE = registerBlockWithoutItem("dried_fish_sausage", DriedBlock::new);
-    public static final RegistryObject<Block> GENERIC_SAUSAGE = registerBlockWithoutItem("generic_sausage", UndriedGenericSausage::new);
+    public static final RegistryObject<Block> GENERIC_SAUSAGE = registerBlockWithoutItem("generic_sausage",
+            () -> new DryingBlock(() -> COBlocks.DRIED_GENERIC_SAUSAGE.get()));
     public static final RegistryObject<Block> DRIED_GENERIC_SAUSAGE = registerBlockWithoutItem("dried_generic_sausage", DriedBlock::new);
-    public static final RegistryObject<Block> GAME_SAUSAGE = registerBlockWithoutItem("game_sausage", UndriedGameSausage::new);
+    public static final RegistryObject<Block> GAME_SAUSAGE = registerBlockWithoutItem("game_sausage",
+            () -> new DryingBlock(() -> COBlocks.DRIED_GAME_SAUSAGE.get()));
     public static final RegistryObject<Block> DRIED_GAME_SAUSAGE = registerBlockWithoutItem("dried_game_sausage", DriedBlock::new);
 
-    public static final RegistryObject<Block> UNFERMENTED_HONEY_MEAD = registerBlockWithoutItem("unfermented_honey_mead", UnfermentedHoneyMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_HONEY_MEAD = registerBlockWithoutItem("unfermented_honey_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_HONEY_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_HONEY_MEAD = registerBlockWithoutItem("fermented_honey_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_APPLE_MEAD = registerBlockWithoutItem("unfermented_apple_mead", UnfermentedAppleMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_APPLE_MEAD = registerBlockWithoutItem("unfermented_apple_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_APPLE_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_APPLE_MEAD = registerBlockWithoutItem("fermented_apple_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_BLACKBERRY_MEAD = registerBlockWithoutItem("unfermented_blackberry_mead", UnfermentedBlackberryMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_BLACKBERRY_MEAD = registerBlockWithoutItem("unfermented_blackberry_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_BLACKBERRY_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_BLACKBERRY_MEAD = registerBlockWithoutItem("fermented_blackberry_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_BLUEBERRY_MEAD = registerBlockWithoutItem("unfermented_blueberry_mead", UnfermentedBlueberryMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_BLUEBERRY_MEAD = registerBlockWithoutItem("unfermented_blueberry_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_BLUEBERRY_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_BLUEBERRY_MEAD = registerBlockWithoutItem("fermented_blueberry_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_CANTALOUPE_MEAD = registerBlockWithoutItem("unfermented_cantaloupe_mead", UnfermentedCantaloupeMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_CANTALOUPE_MEAD = registerBlockWithoutItem("unfermented_cantaloupe_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_CANTALOUPE_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_CANTALOUPE_MEAD = registerBlockWithoutItem("fermented_cantaloupe_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_CHERRY_MEAD = registerBlockWithoutItem("unfermented_cherry_mead", UnfermentedCherryMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_CHERRY_MEAD = registerBlockWithoutItem("unfermented_cherry_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_CHERRY_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_CHERRY_MEAD = registerBlockWithoutItem("fermented_cherry_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_CRANBERRY_MEAD = registerBlockWithoutItem("unfermented_cranberry_mead", UnfermentedCranberryMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_CRANBERRY_MEAD = registerBlockWithoutItem("unfermented_cranberry_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_CRANBERRY_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_CRANBERRY_MEAD = registerBlockWithoutItem("fermented_cranberry_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_MANGO_MEAD = registerBlockWithoutItem("unfermented_mango_mead", UnfermentedMangoMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_MANGO_MEAD = registerBlockWithoutItem("unfermented_mango_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_MANGO_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_MANGO_MEAD = registerBlockWithoutItem("fermented_mango_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_MELON_MEAD = registerBlockWithoutItem("unfermented_melon_mead", UnfermentedMelonMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_MELON_MEAD = registerBlockWithoutItem("unfermented_melon_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_MELON_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_MELON_MEAD = registerBlockWithoutItem("fermented_melon_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_RASPBERRY_MEAD = registerBlockWithoutItem("unfermented_raspberry_mead", UnfermentedRaspberryMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_RASPBERRY_MEAD = registerBlockWithoutItem("unfermented_raspberry_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_RASPBERRY_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_RASPBERRY_MEAD = registerBlockWithoutItem("fermented_raspberry_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_STRAWBERRY_MEAD = registerBlockWithoutItem("unfermented_strawberry_mead", UnfermentedStrawberryMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_STRAWBERRY_MEAD = registerBlockWithoutItem("unfermented_strawberry_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_STRAWBERRY_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_STRAWBERRY_MEAD = registerBlockWithoutItem("fermented_strawberry_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_WATERMELON_MEAD = registerBlockWithoutItem("unfermented_watermelon_mead", UnfermentedWatermelonMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_WATERMELON_MEAD = registerBlockWithoutItem("unfermented_watermelon_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_WATERMELON_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_WATERMELON_MEAD = registerBlockWithoutItem("fermented_watermelon_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_MAGMA_CREAM_MEAD = registerBlockWithoutItem("unfermented_magma_cream_mead", UnfermentedMagmaCreamMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_MAGMA_CREAM_MEAD = registerBlockWithoutItem("unfermented_magma_cream_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_MAGMA_CREAM_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_MAGMA_CREAM_MEAD = registerBlockWithoutItem("fermented_magma_cream_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_BEETROOT_MEAD = registerBlockWithoutItem("unfermented_beetroot_mead", UnfermentedBeetrootMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_BEETROOT_MEAD = registerBlockWithoutItem("unfermented_beetroot_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_BEETROOT_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_BEETROOT_MEAD = registerBlockWithoutItem("fermented_beetroot_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_PLUM_MEAD = registerBlockWithoutItem("unfermented_plum_mead", UnfermentedPlumMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_PLUM_MEAD = registerBlockWithoutItem("unfermented_plum_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_PLUM_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_PLUM_MEAD = registerBlockWithoutItem("fermented_plum_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_CRIMSONBERRY_MEAD = registerBlockWithoutItem("unfermented_crimsonberry_mead", UnfermentedCrimsonberryMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_CRIMSONBERRY_MEAD = registerBlockWithoutItem("unfermented_crimsonberry_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_CRIMSONBERRY_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_CRIMSONBERRY_MEAD = registerBlockWithoutItem("fermented_crimsonberry_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_GOLDENBERRY_MEAD = registerBlockWithoutItem("unfermented_goldenberry_mead", UnfermentedGoldenberryMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_GOLDENBERRY_MEAD = registerBlockWithoutItem("unfermented_goldenberry_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_GOLDENBERRY_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_GOLDENBERRY_MEAD = registerBlockWithoutItem("fermented_goldenberry_mead", MeadJarBlock::new);
-    public static final RegistryObject<Block> UNFERMENTED_GRAPE_MEAD = registerBlockWithoutItem("unfermented_grape_mead", UnfermentedGrapeMead::new);
+    public static final RegistryObject<Block> UNFERMENTED_GRAPE_MEAD = registerBlockWithoutItem("unfermented_grape_mead",
+            () -> new FermentingBlock(FermentingBlock.MEAD_SHAPE, () -> COBlocks.FERMENTED_GRAPE_MEAD.get()));
     public static final RegistryObject<Block> FERMENTED_GRAPE_MEAD = registerBlockWithoutItem("fermented_grape_mead", MeadJarBlock::new);
 
     public static final RegistryObject<Block> HONEY_MEAD = registerBlockWithoutItem("honey_mead", MeadBottleBlock::new);

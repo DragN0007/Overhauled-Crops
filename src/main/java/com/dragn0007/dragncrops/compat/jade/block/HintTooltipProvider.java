@@ -8,15 +8,20 @@ import snownee.jade.api.IBlockComponentProvider;
 import snownee.jade.api.ITooltip;
 import snownee.jade.api.config.IPluginConfig;
 
-public class PotTooltipProvider implements IBlockComponentProvider {
+public class HintTooltipProvider implements IBlockComponentProvider {
+    private final ResourceLocation uid;
+
+    public HintTooltipProvider(String name) {
+        this.uid = new ResourceLocation(CropOverhaul.MODID, name);
+    }
 
     @Override
     public void appendTooltip(ITooltip tooltip, BlockAccessor accessor, IPluginConfig config) {
-        tooltip.add(Component.literal("Cooks soups when set above an active heat source."));
+        tooltip.add(Component.translatable("jade." + uid.getNamespace() + "." + uid.getPath()));
     }
 
     @Override
     public ResourceLocation getUid() {
-        return new ResourceLocation(CropOverhaul.MODID, "pot_hint");
+        return uid;
     }
 }

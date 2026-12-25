@@ -47,24 +47,24 @@ public class JEIPlugin implements IModPlugin {
         IGuiHelper helper = registration.getJeiHelpers().getGuiHelper();
 
         BrewingCategory teapot = new BrewingCategory(helper, BrewingMachine.TEAPOT, TeapotBlock.class, COBlocks.TERRACOTTA_TEAPOT.get(),
-                16, 14, true,
+                16, 14,
                 Map.of("add_in", new SlotPos(17, 17),
                         "leaf", new SlotPos(79, 17)));
 
         BrewingCategory pot = new BrewingCategory(helper, BrewingMachine.POT, PotBlock.class, COBlocks.IRON_POT.get(),
-                45, 43, true,
+                45, 43,
                 Map.of("liquid", new SlotPos(17, 17),
                         "left", new SlotPos(56, 24),
                         "right", new SlotPos(102, 24)));
 
         BrewingCategory distiller = new BrewingCategory(helper, BrewingMachine.DISTILLER, DistillerBlock.class, COBlocks.DISTILLER.get(),
-                45, 43, false,
+                45, 43,
                 Map.of("liquid", new SlotPos(17, 17),
                         "add_in", new SlotPos(56, 24),
                         "mash", new SlotPos(102, 24)));
 
         BrewingCategory wineBarrel = new BrewingCategory(helper, BrewingMachine.WINE_BARREL, WineBarrelBlock.class, COBlocks.OAK_WINE_BARREL.get(),
-                45, 43, false,
+                45, 43,
                 Map.of("liquid", new SlotPos(17, 17),
                         "add_in", new SlotPos (56, 24),
                         "grapes", new SlotPos(79, 17),

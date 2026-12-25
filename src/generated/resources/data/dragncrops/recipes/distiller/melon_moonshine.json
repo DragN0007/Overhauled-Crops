@@ -5,9 +5,16 @@
     "add_in": {
       "tag": "forge:honeydews"
     },
-    "liquid": {
-      "tag": "forge:water"
-    },
+    "liquid": [
+      {
+        "type": "forge:partial_nbt",
+        "item": "minecraft:potion",
+        "nbt": "{Potion:\"minecraft:water\"}"
+      },
+      {
+        "item": "minecraft:water_bucket"
+      }
+    ],
     "mash": {
       "item": "dragncrops:mash"
     }

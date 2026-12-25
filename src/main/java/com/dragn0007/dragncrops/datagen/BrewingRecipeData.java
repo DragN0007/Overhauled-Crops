@@ -8,16 +8,21 @@ import net.minecraft.data.recipes.FinishedRecipe;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraftforge.common.crafting.CompoundIngredient;
+import net.minecraftforge.common.crafting.PartialNBTIngredient;
 import net.minecraftforge.registries.ForgeRegistries;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 
 import static com.dragn0007.dragncrops.datagen.compat.BrewingRecipeBuilder.brewing;
 import static com.dragn0007.dragncrops.recipe.BrewingMachine.*;
+
 public class BrewingRecipeData {
 
     // fruit add-ins
@@ -69,7 +74,7 @@ public class BrewingRecipeData {
             brewing(DISTILLER, drink(fruit.name() + "_moonshine"))
                     .input("add_in", fruit.tag())
                     .input("mash", COItems.MASH.get())
-                    .input("liquid", COTags.Items.WATER)
+                    .input("liquid", water())
                     .save(out);
         }
     }
@@ -79,7 +84,7 @@ public class BrewingRecipeData {
         brewing(WINE_BARREL, COItems.GRAPE_WINE.get())
                 .input("grapes", COTags.Items.GRAPES)
                 .input("grain", COItems.GRAIN.get())
-                .input("liquid", COTags.Items.WATER)
+                .input("liquid", water())
                 .save(out);
 
         for (Fruit fruit : FRUITS) {
@@ -89,7 +94,7 @@ public class BrewingRecipeData {
                     .input ("add_in", fruit.tag())
                     .input("grapes", COTags.Items.GRAPES)
                     .input("grain", COItems.GRAIN.get())
-                    .input("liquid", COTags.Items.WATER)
+                    .input("liquid", water())
                     .save(out);
         }
     }
@@ -141,6 +146,14 @@ public class BrewingRecipeData {
             throw new IllegalArgumentException("No item called dragncrops:" + name);
         }
         return item;
+    }
+
+    // water bucket or bottle
+    private static Ingredient water() {
+        ItemStack waterBottle = PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.WATER);
+        return CompoundIngredient.of(
+                Ingredient.of(Items.WATER_BUCKET),
+                PartialNBTIngredient.of(Items.POTION, waterBottle.getTag()));
     }
 
 }

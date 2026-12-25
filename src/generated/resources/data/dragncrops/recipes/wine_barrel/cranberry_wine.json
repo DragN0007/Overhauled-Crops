@@ -11,9 +11,16 @@
     "grapes": {
       "tag": "forge:grapes"
     },
-    "liquid": {
-      "tag": "forge:water"
-    }
+    "liquid": [
+      {
+        "type": "forge:partial_nbt",
+        "item": "minecraft:potion",
+        "nbt": "{Potion:\"minecraft:water\"}"
+      },
+      {
+        "item": "minecraft:water_bucket"
+      }
+    ]
   },
   "result": {
     "item": "dragncrops:cranberry_wine"

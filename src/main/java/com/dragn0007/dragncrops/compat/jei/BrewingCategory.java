@@ -48,7 +48,6 @@ public class BrewingCategory implements IRecipeCategory<BrewingRecipe> {
     private final Map<String, SlotPos> slots;
     private final int arrowY;
     private final int bubblesY;
-    private final boolean needsHeat;
     private final Component title;
     private final IDrawable background;
     private final IDrawable icon;
@@ -56,13 +55,12 @@ public class BrewingCategory implements IRecipeCategory<BrewingRecipe> {
     private final IDrawableAnimated bubbles;
 
     public BrewingCategory(IGuiHelper helper, BrewingMachine machine, Class<? extends Block> blockClass, ItemLike iconBlock,
-                           int arrowY, int bubblesY, boolean needsHeat, Map<String, SlotPos> slots) {
+                           int arrowY, int bubblesY, Map<String, SlotPos> slots) {
         this.machine = machine;
         this.blockClass = blockClass;
         this.slots = slots;
         this.arrowY = arrowY;
         this.bubblesY = bubblesY;
-        this.needsHeat = needsHeat;
         this.title = Component.translatable("blockentities." + CropOverhaul.MODID + "." + machine.id());
 
         ResourceLocation texture = new ResourceLocation(CropOverhaul.MODID, "textures/gui/" + machine.id() + ".png");
@@ -120,7 +118,7 @@ public class BrewingCategory implements IRecipeCategory<BrewingRecipe> {
                 ? Component.translatable("jei.dragncrops.brew_time.minutes", seconds / 60)
                 : Component.translatable("jei.dragncrops.brew_time.seconds", seconds);
         graphics.drawString(font, time, 2, HEIGHT - 20, 0x404040, false);
-        if (needsHeat) {
+        if (machine.needsHeat()) {
             graphics.drawString(font, Component.translatable("jei.dragncrops.needs_heat"), 2, HEIGHT - 10, 0x404040, false);
         }
     }
