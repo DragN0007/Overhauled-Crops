@@ -19,8 +19,8 @@ public class JadePlugin implements IWailaPlugin {
         registration.registerBlockComponent(new CandiesTooltipProvider(), CandyBlock.class);
         registration.registerBlockComponent(new CansTooltipProvider(), CanBlock.class);
         registration.registerBlockComponent(new BottlesTooltipProvider(), MeadBottleBlock.class);
-        registration.registerBlockComponent(new FermentTooltipProvider(), FermentedBase.class);
-        registration.registerBlockComponent(new DryTooltipProvider(), DriedBase.class);
+        registration.registerBlockComponent(new FermentTooltipProvider(), FermentingBlock.class);
+        registration.registerBlockComponent(new DryTooltipProvider(), DryingBlock.class);
         registration.registerBlockComponent(new TeapotTooltipProvider(), TeapotBlock.class);
         registration.registerBlockComponent(new PotTooltipProvider(), PotBlock.class);
     }
