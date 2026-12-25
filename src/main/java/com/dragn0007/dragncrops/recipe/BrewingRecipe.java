@@ -33,6 +33,7 @@ public class BrewingRecipe implements Recipe<Container> {
 
     public BrewingMachine getMachine() { return machine; }
     public int getBrewTime() { return brewTime; }
+    public ItemStack getResult() { return result.copy(); }
 
     // the ingredient for a slot, or Ingredient.EMPTY if the recipe needs that slot empty
     public Ingredient getInput(String slotName) {

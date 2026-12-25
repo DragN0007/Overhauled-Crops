@@ -702,5 +702,9 @@
   "tooltip.dragncrops.jerky.tooltip": "Obtained by hanging up paste to air dry over time.",
   "tooltip.dragncrops.sausage.tooltip": "Obtained by hanging up raw sausage to air dry over time.",
   "tooltip.dragncrops.rice_in_pot.tooltip": "Created in a Pot with Rice and one other ingredient.",
-  "tooltip.dragncrops.rice_pudding_in_pot.tooltip": "Created in a Pot with Rice and Milk."
+  "tooltip.dragncrops.rice_pudding_in_pot.tooltip": "Created in a Pot with Rice and Milk.",
+
+  "jei.dragncrops.brew_time.seconds": "%s sec",
+  "jei.dragncrops.brew_time.minutes": "%s min",
+  "jei.dragncrops.needs_heat": "Needs heat"
 }
