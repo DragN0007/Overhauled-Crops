@@ -113,7 +113,7 @@ dependencies {
     implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.4.4')
 //    implementation fg.deobf("curse.maven:spoiled-364918:6828889")
     implementation fg.deobf("curse.maven:legendary-survival-overhaul-840254:7278266")
-    implementation fg.deobf("curse.maven:serene-seasons-291874:6398227")
+//    implementation fg.deobf("curse.maven:serene-seasons-291874:6398227")
     implementation fg.deobf("curse.maven:glitchcore-955399:5787839")
     // ecliptic seasons crashes during datagen, so leave it out when running runData
     if (!gradle.startParameter.taskNames.any { it.toLowerCase().contains('rundata') }) {
