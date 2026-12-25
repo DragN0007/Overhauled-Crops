@@ -13,15 +13,21 @@ public class JadePlugin implements IWailaPlugin {
 
     @Override
     public void registerClient(IWailaClientRegistration registration) {
-        registration.registerBlockComponent(new FlailTooltipProvider(), GrainBlock.class);
-        registration.registerBlockComponent(new JamsTooltipProvider(), JamJarBlock.class);
-        registration.registerBlockComponent(new ApplesTooltipProvider(), AppleBlock.class);
-        registration.registerBlockComponent(new CandiesTooltipProvider(), CandyBlock.class);
-        registration.registerBlockComponent(new CansTooltipProvider(), CanBlock.class);
-        registration.registerBlockComponent(new BottlesTooltipProvider(), MeadBottleBlock.class);
+
+        // how many items a stacking block holds
+        registration.registerBlockComponent(new CountTooltipProvider("apples", AppleBlock.APPLES), AppleBlock.class);
+        registration.registerBlockComponent(new CountTooltipProvider("bottles", MeadBottleBlock.BOTTLES), MeadBottleBlock.class);
+        registration.registerBlockComponent(new CountTooltipProvider("candies", CandyBlock.CANDIES), CandyBlock.class);
+        registration.registerBlockComponent(new CountTooltipProvider("cans", CanBlock.CANS), CanBlock.class);
+        registration.registerBlockComponent(new CountTooltipProvider("jars", JamJarBlock.JAM_JARS), JamJarBlock.class);
+
+        // how far along fermenting / drying are
         registration.registerBlockComponent(new FermentTooltipProvider(), FermentingBlock.class);
         registration.registerBlockComponent(new DryTooltipProvider(), DryingBlock.class);
-        registration.registerBlockComponent(new TeapotTooltipProvider(), TeapotBlock.class);
-        registration.registerBlockComponent(new PotTooltipProvider(), PotBlock.class);
+
+        // usage hints
+        registration.registerBlockComponent(new HintTooltipProvider("flail_hint"), GrainBlock.class);
+        registration.registerBlockComponent(new HintTooltipProvider("tea_hint"), TeapotBlock.class);
+        registration.registerBlockComponent(new HintTooltipProvider("pot_hint"), PotBlock.class);
     }
 }
