@@ -1,10 +1,7 @@
 package com.dragn0007.dragncrops.blocks;
 
 import com.dragn0007.dragncrops.CropOverhaul;
-import com.dragn0007.dragncrops.blocks.custom.entity.DistillerBlockEntity;
-import com.dragn0007.dragncrops.blocks.custom.entity.PotBlockEntity;
-import com.dragn0007.dragncrops.blocks.custom.entity.TeapotBlockEntity;
-import com.dragn0007.dragncrops.blocks.custom.entity.WineBarrelBlockEntity;
+import com.dragn0007.dragncrops.blocks.custom.entity.*;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;

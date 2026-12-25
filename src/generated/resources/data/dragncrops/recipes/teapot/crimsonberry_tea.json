@@ -1,0 +1,15 @@
+{
+  "type": "dragncrops:teapot",
+  "brew_time": 400,
+  "inputs": {
+    "add_in": {
+      "tag": "forge:crimsonberries"
+    },
+    "leaf": {
+      "tag": "forge:tea_leaves"
+    }
+  },
+  "result": {
+    "item": "dragncrops:crimsonberry_tea"
+  }
+}

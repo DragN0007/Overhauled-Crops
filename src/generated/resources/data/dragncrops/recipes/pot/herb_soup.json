@@ -1,0 +1,18 @@
+{
+  "type": "dragncrops:pot",
+  "brew_time": 400,
+  "inputs": {
+    "left": {
+      "tag": "forge:herbs"
+    },
+    "liquid": {
+      "item": "dragncrops:stock"
+    },
+    "right": {
+      "tag": "forge:herbs"
+    }
+  },
+  "result": {
+    "item": "dragncrops:herb_soup"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "type": "dragncrops:pot",
+  "brew_time": 400,
+  "inputs": {
+    "left": {
+      "tag": "forge:vegetables"
+    },
+    "liquid": {
+      "tag": "forge:milk"
+    },
+    "right": {
+      "tag": "forge:raw_meats"
+    }
+  },
+  "result": {
+    "item": "dragncrops:meat_and_vegetable_cream_soup"
+  }
+}

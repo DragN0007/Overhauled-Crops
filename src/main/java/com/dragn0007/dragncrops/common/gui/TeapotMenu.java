@@ -20,7 +20,7 @@ public class TeapotMenu extends AbstractContainerMenu {
     private final ContainerData teapotData;
 
     public TeapotMenu(int i, Inventory inventory, FriendlyByteBuf friendlyByteBuf) {
-        this(i, inventory, new SimpleContainer(3), new SimpleContainerData(1));
+        this(i, inventory, new SimpleContainer(3), new SimpleContainerData(2));
     }
 
     public TeapotMenu(int i, Inventory inventory, Container container, ContainerData data) {
@@ -33,7 +33,7 @@ public class TeapotMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(this.container, TeapotBlockEntity.LEAF_SLOT, 79, 17) {
             @Override
             public boolean mayPlace(ItemStack itemStack) {
-                return itemStack.is(COItems.TEA_LEAF.get());
+                return itemStack.is(COTags.Items.TEA_LEAVES);
             }
         });
         this.addSlot(new Slot(this.container, TeapotBlockEntity.OUTPUT_SLOT, 79, 58) {
@@ -61,6 +61,10 @@ public class TeapotMenu extends AbstractContainerMenu {
 
     public int getBrewingTicks() {
         return this.teapotData.get(0);
+    }
+
+    public int getBrewingTotal() {
+        return this.teapotData.get(1);
     }
 
     @Override

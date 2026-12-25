@@ -3,6 +3,8 @@ package com.dragn0007.dragncrops.blocks.custom.entity;
 import com.dragn0007.dragncrops.blocks.COBlockEntities;
 import com.dragn0007.dragncrops.common.gui.PotMenu;
 import com.dragn0007.dragncrops.items.COItems;
+import com.dragn0007.dragncrops.recipe.BrewingMachine;
+import com.dragn0007.dragncrops.recipe.BrewingRecipe;
 import com.dragn0007.dragncrops.util.COTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -27,10 +29,12 @@ import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
 
 public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
    public NonNullList<ItemStack> items = NonNullList.withSize(4, ItemStack.EMPTY);
    int brewTime;
+   int brewTimeTotal;
    public static final int INGREDIENT_SLOT_LEFT = 0;
    public static final int INGREDIENT_SLOT_RIGHT = 1;
    public static final int OUTPUT_SLOT = 2;
@@ -38,16 +42,18 @@ public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyC
    public ItemStack brewingCurrently = null;
 
    protected final ContainerData dataAccess = new ContainerData() {
-      public int get(int slot) {
-          if (slot == INGREDIENT_SLOT_LEFT || slot == INGREDIENT_SLOT_RIGHT) {
-              return PotBlockEntity.this.brewTime;
-          }
-          return 0;
+      public int get (int index) {
+         return switch (index) {
+            case 0 -> PotBlockEntity.this.brewTime;
+            case 1 -> PotBlockEntity.this.brewTimeTotal;
+            default -> 0;
+         };
       }
 
-      public void set(int i, int value) {
-         if (i == INGREDIENT_SLOT_LEFT || i == INGREDIENT_SLOT_RIGHT) {
-           PotBlockEntity.this.brewTime = value;
+      public void set(int index, int value) {
+         switch (index) {
+            case 0 -> PotBlockEntity.this.brewTime = value;
+            case 1 -> PotBlockEntity.this.brewTimeTotal = value;
          }
       }
 
@@ -80,7 +86,7 @@ public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyC
 
    public static void serverTick(Level level, BlockPos pos, BlockState state, PotBlockEntity entity) {
       if (!entity.hasBoilinSource(level, pos)) {
-         if (entity.brewTime < 400 && entity.brewTime > 0) {
+         if (entity.brewTime < entity.brewTimeTotal && entity.brewTime > 0) {
             ++entity.brewTime;
          }
          return;
@@ -104,73 +110,29 @@ public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyC
             setChanged(level, pos, state);
          }
       } else if (entity.brewTime <= 0) {
-         if (!leftSlotItem.isEmpty() && !rightSlotItem.isEmpty() && !liquidSlotItem.isEmpty()) {
-            if (leftSlotItem.is(COTags.Items.VEGETABLES) && rightSlotItem.is(COTags.Items.VEGETABLES)) {
-               if (liquidSlotItem.is(COTags.Items.MILK)) {
-                  potentialOutput = COItems.VEGETABLE_CREAM_SOUP.get().getDefaultInstance();
-               } else if (liquidSlotItem.is(COItems.STOCK.get())) {
-                  potentialOutput = COItems.VEGETABLE_SOUP.get().getDefaultInstance();
-               }
-            } else if ((leftSlotItem.is(COTags.Items.VEGETABLES) && rightSlotItem.is(COTags.Items.RAW_MEATS)) ||
-                    (leftSlotItem.is(COTags.Items.RAW_MEATS) && rightSlotItem.is(COTags.Items.VEGETABLES))) {
-               if (liquidSlotItem.is(COTags.Items.MILK)) {
-                  potentialOutput = COItems.MEAT_AND_VEGETABLE_CREAM_SOUP.get().getDefaultInstance();
-               } else if (liquidSlotItem.is(COItems.STOCK.get())) {
-                  potentialOutput = COItems.MEAT_AND_VEGETABLE_STEW.get().getDefaultInstance();
-               }
-            } else if (leftSlotItem.is(COTags.Items.MUSHROOMS) && rightSlotItem.is(COTags.Items.MUSHROOMS)) {
-               if (liquidSlotItem.is(COTags.Items.MILK)) {
-                  potentialOutput = COItems.MUSHROOM_CREAM_SOUP.get().getDefaultInstance();
-               } else if (liquidSlotItem.is(COItems.STOCK.get())) {
-                  potentialOutput = COItems.MUSHROOM_SOUP.get().getDefaultInstance();
-               }
-            } else if (leftSlotItem.is(COTags.Items.HERBS) && rightSlotItem.is(COTags.Items.HERBS)) {
-               if (liquidSlotItem.is(COTags.Items.MILK)) {
-                  potentialOutput = COItems.HERB_CREAM_SOUP.get().getDefaultInstance();
-               } else if (liquidSlotItem.is(COItems.STOCK.get())) {
-                  potentialOutput = COItems.HERB_SOUP.get().getDefaultInstance();
-               }
-            } else if (leftSlotItem.is(COTags.Items.MILK) && rightSlotItem.is(COTags.Items.MILK)) {
-               if (liquidSlotItem.is(COItems.STOCK.get())) {
-                  potentialOutput = COItems.CREAM_SOUP.get().getDefaultInstance();
-               }
-            } else if ((leftSlotItem.is(COTags.Items.RICE) && rightSlotItem.is(COTags.Items.RAW_MEATS)) ||
-                    (leftSlotItem.is(COTags.Items.RAW_MEATS) && rightSlotItem.is(COTags.Items.RICE))) {
-               if (liquidSlotItem.is(Items.BOWL)) {
-                  potentialOutput = COItems.MEAT_FRIED_RICE.get().getDefaultInstance();
-               }
-            } else if ((leftSlotItem.is(COTags.Items.RICE) && rightSlotItem.is(COTags.Items.VEGETABLES)) ||
-                    (leftSlotItem.is(COTags.Items.VEGETABLES) && rightSlotItem.is(COTags.Items.RICE))) {
-               if (liquidSlotItem.is(Items.BOWL)) {
-                  potentialOutput = COItems.VEGETABLE_FRIED_RICE.get().getDefaultInstance();
-               }
-            } else if ((leftSlotItem.is(COTags.Items.RICE) && rightSlotItem.is(COTags.Items.EGG)) ||
-                    (leftSlotItem.is(COTags.Items.EGG) && rightSlotItem.is(COTags.Items.RICE))) {
-               if (liquidSlotItem.is(Items.BOWL)) {
-                  potentialOutput = COItems.EGG_FRIED_RICE.get().getDefaultInstance();
-               }
-            } else if (leftSlotItem.is(COTags.Items.RICE) && rightSlotItem.is(COTags.Items.RICE)) {
-               if (liquidSlotItem.is(COTags.Items.MILK)) {
-                  potentialOutput = COItems.RICE_PUDDING.get().getDefaultInstance();
-               }
-            }
+          Optional<BrewingRecipe> recipe = level.getRecipeManager()
+                  .getRecipeFor(BrewingMachine.POT.type(), entity, level);
+         if (recipe.isEmpty()) {
+            return;
          }
+         potentialOutput = recipe.get().assemble(entity, level.registryAccess());
 
-         if ((potentialOutput == null) || (!outputSlotItem.isEmpty() && !potentialOutput.is(outputSlotItem.getItem())) || (outputSlotItem.getCount() == outputSlotItem.getMaxStackSize())) {
+         if ((!outputSlotItem.isEmpty() && !ItemStack.isSameItemSameTags(potentialOutput, outputSlotItem)) || (outputSlotItem.getCount() >= outputSlotItem.getMaxStackSize())) {
             return;
          }
 
          entity.brewingCurrently = potentialOutput;
 
-         if (liquidSlotItem.is(COItems.STOCK.get()) || liquidSlotItem.is(Items.BOWL) || liquidSlotItem.is(COTags.Items.MILK)) {
-            ItemStack remainder = liquidSlotItem.getCraftingRemainingItem();
-            leftSlotItem.shrink(1);
-            rightSlotItem.shrink(1);
-            liquidSlotItem.shrink(1);
-            if (liquidSlotItem.isEmpty())
-               entity.setItem(LIQUID_SLOT, remainder);
+         // use up both ingredients & liquid, give back the liquid's container
+         ItemStack remainder = liquidSlotItem.getCraftingRemainingItem();
+         leftSlotItem.shrink(1);
+         rightSlotItem.shrink(1);
+         liquidSlotItem.shrink(1);
+         if (liquidSlotItem.isEmpty()) {
+            entity.setItem(LIQUID_SLOT, remainder);
          }
-         entity.brewTime = 400;
+         entity.brewTime = recipe.get().getBrewTime();
+         entity.brewTimeTotal = entity.brewTime;
          setChanged(level, pos, state);
       }
    }
@@ -219,6 +181,7 @@ public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyC
       this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
       ContainerHelper.loadAllItems(tag, this.items);
       this.brewTime = tag.getShort("BrewTime");
+      this.brewTimeTotal = tag.contains("BrewTimeTotal") ? tag.getShort("BrewTimeTotal") : BrewingMachine.POT.defaultBrewTime();
       if (tag.contains("BrewingCurrently")) {
          CompoundTag compoundTag = (CompoundTag) tag.get("BrewingCurrently");
          this.brewingCurrently = ItemStack.of(compoundTag);
@@ -228,6 +191,7 @@ public class PotBlockEntity extends BaseContainerBlockEntity implements WorldlyC
    protected void saveAdditional(CompoundTag tag) {
       super.saveAdditional(tag);
       tag.putShort("BrewTime", (short) this.brewTime);
+      tag.putShort("BrewTimeTotal", (short) this.brewTimeTotal);
       if (brewingCurrently != null) {
          CompoundTag compoundTag = new CompoundTag();
          this.brewingCurrently.save(compoundTag);

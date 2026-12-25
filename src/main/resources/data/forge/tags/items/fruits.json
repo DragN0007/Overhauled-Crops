@@ -21,6 +21,20 @@
     "dragncrops:plum",
     "dragncrops:grapes",
     "dragncrops:cantaloupe_slice",
-    "dragncrops:honeydew_slice"
+    "dragncrops:honeydew_slice",
+    "#forge:blackberries",
+    "#forge:blueberries",
+    "#forge:cantaloupes",
+    "#forge:cherries",
+    "#forge:cranberries",
+    "#forge:crimsonberries",
+    "#forge:goldenberries",
+    "#forge:grapes",
+    "#forge:honeydews",
+    "#forge:mangoes",
+    "#forge:plums",
+    "#forge:raspberries",
+    "#forge:strawberries",
+    "#forge:watermelons"
   ]
 }

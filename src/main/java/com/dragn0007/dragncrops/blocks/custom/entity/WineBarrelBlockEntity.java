@@ -4,6 +4,8 @@ import com.dragn0007.dragncrops.blocks.COBlockEntities;
 import com.dragn0007.dragncrops.common.gui.PotMenu;
 import com.dragn0007.dragncrops.common.gui.WineBarrelMenu;
 import com.dragn0007.dragncrops.items.COItems;
+import com.dragn0007.dragncrops.recipe.BrewingMachine;
+import com.dragn0007.dragncrops.recipe.BrewingRecipe;
 import com.dragn0007.dragncrops.util.COTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -19,6 +21,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionUtils;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,10 +30,13 @@ import net.minecraftforge.items.ItemStackHandler;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
+import java.util.Optional;
+
 
 public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
    public NonNullList<ItemStack> items = NonNullList.withSize(5, ItemStack.EMPTY);
    int brewTime;
+   int brewTimeTotal;
    public static final int ADD_IN_SLOT = 0;
    public static final int GRAPE_SLOT = 1;
    public static final int GRAIN_SLOT = 2;
@@ -38,16 +45,18 @@ public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements W
    public ItemStack brewingCurrently = null;
 
    protected final ContainerData dataAccess = new ContainerData() {
-      public int get(int slot) {
-          if (slot == ADD_IN_SLOT || slot == GRAPE_SLOT || slot == GRAIN_SLOT) {
-              return WineBarrelBlockEntity.this.brewTime;
-          }
-          return 0;
+      public int get(int index) {
+         return switch (index) {
+            case 0 -> WineBarrelBlockEntity.this.brewTime;
+            case 1 -> WineBarrelBlockEntity.this.brewTimeTotal;
+            default -> 0;
+         };
       }
 
-      public void set(int i, int value) {
-         if (i == ADD_IN_SLOT || i == GRAPE_SLOT || i == GRAIN_SLOT) {
-           WineBarrelBlockEntity.this.brewTime = value;
+      public void set(int index, int value) {
+         switch (index) {
+            case 0 -> WineBarrelBlockEntity.this.brewTime = value;
+            case 1 -> WineBarrelBlockEntity.this.brewTimeTotal = value;
          }
       }
 
@@ -99,62 +108,50 @@ public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements W
             setChanged(level, pos, state);
          }
       } else if (entity.brewTime <= 0) {
-         if (!grapeSlotItem.isEmpty() && !grainSlotItem.isEmpty() && !liquidSlotItem.isEmpty()) {
-            if (addInSlotItem.is(COTags.Items.APPLES)) {
-               potentialOutput = COItems.APPLE_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.BLACKBERRY.get())) {
-               potentialOutput = COItems.BLACKBERRY_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.BLUEBERRY.get())) {
-               potentialOutput = COItems.BLUEBERRY_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CANTALOUPE_SLICE.get())) {
-               potentialOutput = COItems.CANTALOUPE_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CHERRIES.get())) {
-               potentialOutput = COItems.CHERRY_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CRANBERRY.get())) {
-               potentialOutput = COItems.CRANBERRY_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.CRIMSONBERRY.get())) {
-               potentialOutput = COItems.CRIMSONBERRY_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.GOLDENBERRIES.get())) {
-               potentialOutput = COItems.GOLDENBERRY_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.HONEYDEW_SLICE.get())) {
-               potentialOutput = COItems.MELON_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.MANGO.get())) {
-               potentialOutput = COItems.MANGO_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.PLUM.get())) {
-               potentialOutput = COItems.PLUM_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.RASPBERRY.get())) {
-               potentialOutput = COItems.RASPBERRY_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(COItems.STRAWBERRY.get())) {
-               potentialOutput = COItems.STRAWBERRY_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.is(Items.MELON_SLICE)) {
-               potentialOutput = COItems.WATERMELON_WINE.get().getDefaultInstance();
-            } else if (addInSlotItem.isEmpty()) {
-               potentialOutput = COItems.GRAPE_WINE.get().getDefaultInstance();
-            }
+         Optional<BrewingRecipe> recipe = level.getRecipeManager()
+                 .getRecipeFor(BrewingMachine.WINE_BARREL.type(), entity, level);
+         if (recipe.isEmpty()) {
+            return;
          }
+         potentialOutput = recipe.get().assemble(entity, level.registryAccess());
 
-         if ((potentialOutput == null) || (!outputSlotItem.isEmpty() && !potentialOutput.is(outputSlotItem.getItem())) || (outputSlotItem.getCount() == outputSlotItem.getMaxStackSize())) {
+         if ((!outputSlotItem.isEmpty()) && !ItemStack.isSameItemSameTags(potentialOutput, outputSlotItem) || (outputSlotItem.getCount() >= outputSlotItem.getMaxStackSize())) {
             return;
          }
 
          entity.brewingCurrently = potentialOutput;
-         ItemStack remainder = liquidSlotItem.getCraftingRemainingItem();
 
-         if (addInSlotItem.is(COTags.Items.BREWING_ADD_INS)) {
-            grapeSlotItem.shrink(1);
+         grapeSlotItem.shrink(1);
+         grainSlotItem.shrink(1);
+         if (!addInSlotItem.isEmpty()) {
             addInSlotItem.shrink(1);
-            grainSlotItem.shrink(1);
-            if (liquidSlotItem.isEmpty())
-               entity.setItem(LIQUID_SLOT, remainder);
-         } else if (addInSlotItem.isEmpty()) {
-            grapeSlotItem.shrink(1);
-            grainSlotItem.shrink(1);
-            if (liquidSlotItem.isEmpty())
-               entity.setItem(LIQUID_SLOT, remainder);
          }
-         entity.brewTime = 12000;
+         ItemStack remainder = emptyContainerOf(liquidSlotItem);
+         liquidSlotItem.shrink(1);
+         if (liquidSlotItem.isEmpty()) {
+            entity.setItem(LIQUID_SLOT, remainder);
+         }
+         entity.brewTime = recipe.get().getBrewTime();
+         entity.brewTimeTotal = entity.brewTime;
          setChanged(level, pos, state);
       }
+   }
+
+   private static ItemStack emptyContainerOf(ItemStack liquid) {
+      if (liquid.hasCraftingRemainingItem()) {
+         return liquid.getCraftingRemainingItem();
+      }
+      if (liquid.is(Items.POTION)) {
+         return new ItemStack(Items.GLASS_BOTTLE);
+      }
+      return ItemStack.EMPTY;
+   }
+
+   public static boolean isWater(ItemStack stack) {
+      if (!stack.is(COTags.Items.WATER)) {
+         return false;
+      }
+      return !stack.is(Items.POTION) || PotionUtils.getPotion(stack) == Potions.WATER;
    }
 
    public final ItemStackHandler itemHandler = new ItemStackHandler(5) {
@@ -170,10 +167,10 @@ public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements W
       public boolean isItemValid(int slot, @NotNull ItemStack stack) {
          return switch (slot) {
             case ADD_IN_SLOT -> stack.is(COTags.Items.BREWING_ADD_INS);
-            case GRAPE_SLOT -> stack.is(COItems.GRAPES.get());
+            case GRAPE_SLOT -> stack.is(COTags.Items.GRAPES);
             case GRAIN_SLOT -> stack.is(COItems.GRAIN.get());
             case OUTPUT_SLOT -> false;
-            case LIQUID_SLOT -> stack.is(COTags.Items.WATER);
+            case LIQUID_SLOT -> isWater(stack);
             default -> super.isItemValid(slot, stack);
          };
       }
@@ -190,6 +187,7 @@ public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements W
       this.items = NonNullList.withSize(this.getContainerSize(), ItemStack.EMPTY);
       ContainerHelper.loadAllItems(tag, this.items);
       this.brewTime = tag.getShort("BrewTime");
+      this.brewTimeTotal = tag.contains("BrewTimeTotal") ? tag.getShort("BrewTimeTotal") : BrewingMachine.WINE_BARREL.defaultBrewTime();
       if (tag.contains("BrewingCurrently")) {
          CompoundTag compoundTag = (CompoundTag) tag.get("BrewingCurrently");
          this.brewingCurrently = ItemStack.of(compoundTag);
@@ -199,6 +197,7 @@ public class WineBarrelBlockEntity extends BaseContainerBlockEntity implements W
    protected void saveAdditional(CompoundTag tag) {
       super.saveAdditional(tag);
       tag.putShort("BrewTime", (short) this.brewTime);
+      tag.putShort("BrewTimeTotal", (short) this.brewTimeTotal);
       if (brewingCurrently != null) {
          CompoundTag compoundTag = new CompoundTag();
          this.brewingCurrently.save(compoundTag);

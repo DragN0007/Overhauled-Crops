@@ -1,3 +1,10 @@
 {
-  "parent": "dragncrops:block/distiller"
+  "parent": "dragncrops:block/distiller",
+  "display": {
+    "gui": {
+      "rotation": [30, -135, 0],
+      "translation": [-1.75, -1.6, 0],
+      "scale": [0.38, 0.38, 0.38]
+    }
+  }
 }

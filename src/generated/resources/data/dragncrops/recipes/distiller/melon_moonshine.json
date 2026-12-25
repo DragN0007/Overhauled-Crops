@@ -1,0 +1,18 @@
+{
+  "type": "dragncrops:distiller",
+  "brew_time": 12000,
+  "inputs": {
+    "add_in": {
+      "tag": "forge:honeydews"
+    },
+    "liquid": {
+      "tag": "forge:water"
+    },
+    "mash": {
+      "item": "dragncrops:mash"
+    }
+  },
+  "result": {
+    "item": "dragncrops:melon_moonshine"
+  }
+}

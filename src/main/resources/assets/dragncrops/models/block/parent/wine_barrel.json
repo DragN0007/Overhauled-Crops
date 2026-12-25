@@ -2,6 +2,7 @@
 	"format_version": "1.21.11",
 	"credit": "DragN0007",
 	"texture_size": [32, 32],
+	"render_type": "minecraft:cutout",
 	"textures": {
 		"3": "#texture",
 		"particle": "#texture"

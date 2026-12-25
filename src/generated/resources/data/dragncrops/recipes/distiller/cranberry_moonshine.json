@@ -1,0 +1,18 @@
+{
+  "type": "dragncrops:distiller",
+  "brew_time": 12000,
+  "inputs": {
+    "add_in": {
+      "tag": "forge:cranberries"
+    },
+    "liquid": {
+      "tag": "forge:water"
+    },
+    "mash": {
+      "item": "dragncrops:mash"
+    }
+  },
+  "result": {
+    "item": "dragncrops:cranberry_moonshine"
+  }
+}
