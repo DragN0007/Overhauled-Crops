@@ -152,9 +152,9 @@ public class BrewingRecipe implements Recipe<Container> {
                 if (!ingredient.isEmpty()) {
                     ingredient.toNetwork(buf);
                 }
-                buf.writeItem(recipe.result);
-                buf.writeVarInt(recipe.brewTime);
             }
+            buf.writeItem(recipe.result);
+            buf.writeVarInt(recipe.brewTime);
         }
     }
 }

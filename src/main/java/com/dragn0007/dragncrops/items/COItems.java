@@ -17,9 +17,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
 public class COItems {
-
-    public static final DeferredRegister<Item> ITEMS =
-            DeferredRegister.create(ForgeRegistries.ITEMS, CropOverhaul.MODID);
+    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, CropOverhaul.MODID);
 
     // -- food groups --
 
@@ -31,6 +29,8 @@ public class COItems {
     private static final FoodProperties TART_FOOD = food(5, 0.5F, effect(MobEffects.LUCK, 600, 0));
     // gelatins
     private static final FoodProperties GELATIN_FOOD = food(6, 0.3F, effect(MobEffects.DIG_SPEED, 600, 1));
+    // pbjs
+    private static final FoodProperties PBJ_FOOD = food(8, 0.3F, effect(MobEffects.DAMAGE_RESISTANCE, 600, 0));
     // unfermented meads
     private static final FoodProperties UNFERMENTED_MEAD_FOOD = food(2, 0.5F, effect(MobEffects.CONFUSION, 600, 0));
     // fermented meads
@@ -232,6 +232,8 @@ public class COItems {
             () -> new ShiftPlaceableItem(COBlocks.FRUIT_PASTE.get(), edible(food(1, 0.2F))));
     public static final RegistryObject<Item> MUSHROOM_PASTE = ITEMS.register("mushroom_paste",
             () -> new ShiftPlaceableItem(COBlocks.MUSHROOM_PASTE.get(), edible(food(1, 0.2F))));
+    public static final RegistryObject<Item> PEANUT_BUTTER = ITEMS.register("peanut_butter",
+            () -> new Item(edible(food(3, 0.8F))));
 
     // -- fresh foods --
 
@@ -380,6 +382,38 @@ public class COItems {
             () -> new Item(edible(NETHER_PIE_FOOD)));
     public static final RegistryObject<Item> GOLDEN_RHUBARB_PIE = ITEMS.register("golden_rhubarb_pie",
             () -> new Item(edible(NETHER_PIE_FOOD)));
+
+    // pbj
+    public static final RegistryObject<Item> APPLE_PBJ = ITEMS.register("apple_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> BLACKBERRY_PBJ = ITEMS.register("blackberry_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> BLUEBERRY_PBJ = ITEMS.register("blueberry_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> CANTALOUPE_PBJ = ITEMS.register("cantaloupe_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> CHERRY_PBJ = ITEMS.register("cherry_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> CRANBERRY_PBJ = ITEMS.register("cranberry_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> MANGO_PBJ = ITEMS.register("mango_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> MELON_PBJ = ITEMS.register("melon_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> RASPBERRY_PBJ = ITEMS.register("raspberry_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> STRAWBERRY_PBJ = ITEMS.register("strawberry_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> WATERMELON_PBJ = ITEMS.register("watermelon_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> PLUM_PBJ = ITEMS.register("plum_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> CRIMSONBERRY_PBJ = ITEMS.register("crimsonberry_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> GOLDENBERRY_PBJ = ITEMS.register("goldenberry_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
+    public static final RegistryObject<Item> GRAPE_PBJ = ITEMS.register("grape_pbj",
+            () -> new Item(edible(PBJ_FOOD)));
 
     // -- preserves --
 
@@ -817,8 +851,6 @@ public class COItems {
     }
 
     // event bus registration (duh)
-    public static void register(IEventBus eventBus) {
-        ITEMS.register(eventBus);
-    }
+    public static void register(IEventBus eventBus) {ITEMS.register(eventBus);}
 }
 

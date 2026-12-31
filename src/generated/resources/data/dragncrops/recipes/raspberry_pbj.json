@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "dragncrops:raspberry_jam"
+    },
+    {
+      "item": "dragncrops:peanut_butter"
+    },
+    {
+      "item": "dragncrops:white_bread"
+    }
+  ],
+  "result": {
+    "item": "dragncrops:raspberry_pbj"
+  }
+}

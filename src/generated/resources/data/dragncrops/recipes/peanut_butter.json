@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "dragncrops:meat_mallet"
+    },
+    {
+      "item": "dragncrops:peanut"
+    },
+    {
+      "item": "dragncrops:peanut"
+    }
+  ],
+  "result": {
+    "item": "dragncrops:peanut_butter"
+  }
+}

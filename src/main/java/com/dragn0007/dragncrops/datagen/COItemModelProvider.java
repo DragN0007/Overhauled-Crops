@@ -218,6 +218,22 @@ public class COItemModelProvider extends ItemModelProvider {
         simpleItem(COItems.WATERMELON_GELATIN);
         simpleItem(COItems.GRAPE_GELATIN);
 
+        simpleItem(COItems.APPLE_PBJ);
+        simpleItem(COItems.BLACKBERRY_PBJ);
+        simpleItem(COItems.BLUEBERRY_PBJ);
+        simpleItem(COItems.CANTALOUPE_PBJ);
+        simpleItem(COItems.CHERRY_PBJ);
+        simpleItem(COItems.CRANBERRY_PBJ);
+        simpleItem(COItems.CRIMSONBERRY_PBJ);
+        simpleItem(COItems.GOLDENBERRY_PBJ);
+        simpleItem(COItems.MANGO_PBJ);
+        simpleItem(COItems.MELON_PBJ);
+        simpleItem(COItems.PLUM_PBJ);
+        simpleItem(COItems.RASPBERRY_PBJ);
+        simpleItem(COItems.STRAWBERRY_PBJ);
+        simpleItem(COItems.WATERMELON_PBJ);
+        simpleItem(COItems.GRAPE_PBJ);
+
         simpleItem(COItems.APPLE_COCKTAIL);
         simpleItem(COItems.BLACKBERRY_COCKTAIL);
         simpleItem(COItems.BLUEBERRY_COCKTAIL);

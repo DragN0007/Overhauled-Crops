@@ -20,7 +20,6 @@ public class COItemGroup {
     public static final RegistryObject<CreativeModeTab> CROP_OVERHAUL_GROUP = CREATIVE_MODE_TABS.register("overhauled_crops",
             () -> CreativeModeTab.builder().icon(() -> new ItemStack(COItems.CROP_OVERHAUL.get())).title(Component.translatable("itemGroup.overhauled_crops"))
                     .withSearchBar().displayItems((displayParameters, output) -> {
-
                         output.accept(Items.APPLE);
                         output.accept(COItems.YELLOW_APPLE.get());
                         output.accept(COItems.GREEN_APPLE.get());
@@ -258,6 +257,22 @@ public class COItemGroup {
                         output.accept(COItems.COCONUT_PIE.get());
                         output.accept(COItems.BEETROOT_PIE.get());
                         output.accept(COItems.KEY_LIME_PIE.get());
+
+                        output.accept(COItems.APPLE_PBJ.get());
+                        output.accept(COItems.BLACKBERRY_PBJ.get());
+                        output.accept(COItems.BLUEBERRY_PBJ.get());
+                        output.accept(COItems.CANTALOUPE_PBJ.get());
+                        output.accept(COItems.CHERRY_PBJ.get());
+                        output.accept(COItems.CRANBERRY_PBJ.get());
+                        output.accept(COItems.CRIMSONBERRY_PBJ.get());
+                        output.accept(COItems.GOLDENBERRY_PBJ.get());
+                        output.accept(COItems.GRAPE_PBJ.get());
+                        output.accept(COItems.MANGO_PBJ.get());
+                        output.accept(COItems.MELON_PBJ.get());
+                        output.accept(COItems.PLUM_PBJ.get());
+                        output.accept(COItems.RASPBERRY_PBJ.get());
+                        output.accept(COItems.STRAWBERRY_PBJ.get());
+                        output.accept(COItems.WATERMELON_PBJ.get());
 
                         output.accept(COItems.TEA.get());
                         output.accept(COItems.APPLE_TEA.get());

@@ -4,6 +4,7 @@ import com.dragn0007.dragncrops.CropOverhaul;
 import com.dragn0007.dragncrops.blocks.COBlocks;
 import com.dragn0007.dragncrops.items.COItems;
 import com.dragn0007.dragncrops.util.COTags;
+import com.dragn0007.dragnlivestock.items.LOItems;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.resources.ResourceLocation;
@@ -255,6 +256,13 @@ public class CORecipeMaker extends RecipeProvider implements IConditionBuilder {
                 .unlockedBy("has_rice", has(COTags.Items.RICE))
                 .save(out);
 
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, COItems.PEANUT_BUTTER.get())
+                .requires(COItems.MEAT_MALLET.get())
+                .requires(COItems.PEANUT.get())
+                .requires(COItems.PEANUT.get())
+                .unlockedBy("has_peanut", has(COItems.PEANUT.get()))
+                .save(out);
+
         // nigiri
         nigiri(out, COItems.OMELETTE_NIGIRI.get(), Ingredient.of(COTags.Items.EGG));
         nigiri(out, COItems.COD_NIGIRI.get(), Ingredient.of(COTags.Items.COD));
@@ -396,6 +404,9 @@ public class CORecipeMaker extends RecipeProvider implements IConditionBuilder {
 
             // unfermented fruit mead
             mead(out, item("unfermented_" + name + "_mead"), fruit.ingredient());
+
+            // pbj
+            sugary(out, item(name + "_pbj"), jam, Ingredient.of(COItems.PEANUT_BUTTER.get()), Ingredient.of(COItems.WHITE_BREAD.get()));
         }
 
         // unfermented misc mead
@@ -496,5 +507,4 @@ public class CORecipeMaker extends RecipeProvider implements IConditionBuilder {
         }
         return item;
     }
-
 }

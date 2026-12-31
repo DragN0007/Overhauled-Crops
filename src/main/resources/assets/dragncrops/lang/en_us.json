@@ -570,6 +570,22 @@
   "item.dragncrops.goldenberry_wine": "Goldenberry Wine",
   "item.dragncrops.grape_wine": "Grape Wine",
 
+  "item.dragncrops.apple_pbj": "Peanut Butter Apple-Jam Sandwich",
+  "item.dragncrops.blackberry_pbj": "Peanut Butter Blackberry-Jam Sandwich",
+  "item.dragncrops.blueberry_pbj": "Peanut Butter Blueberry-Jam Sandwich",
+  "item.dragncrops.cantaloupe_pbj": "Peanut Butter Cantaloupe-Jam Sandwich",
+  "item.dragncrops.cherry_pbj": "Peanut Butter Cherry-Jam Sandwich",
+  "item.dragncrops.cranberry_pbj": "Peanut Butter Cranberry-Jam Sandwich",
+  "item.dragncrops.mango_pbj": "Peanut Butter Mango-Jam Sandwich",
+  "item.dragncrops.melon_pbj": "Peanut Butter Melon-Jam Sandwich",
+  "item.dragncrops.raspberry_pbj": "Peanut Butter Raspberry-Jam Sandwich",
+  "item.dragncrops.strawberry_pbj": "Peanut Butter Strawberry-Jam Sandwich",
+  "item.dragncrops.watermelon_pbj": "Peanut Butter Watermelon-Jam Sandwich",
+  "item.dragncrops.plum_pbj": "Peanut Butter Plum-Jam Sandwich",
+  "item.dragncrops.crimsonberry_pbj": "Peanut Butter Crimsonberry-Jam Sandwich",
+  "item.dragncrops.goldenberry_pbj": "Peanut Butter Goldenberry-Jam Sandwich",
+  "item.dragncrops.grape_pbj": "Peanut Butter Grape-Jam Sandwich",
+
 
   "item.dragncrops.meat_mallet": "Meat Mallet",
 
@@ -705,7 +721,7 @@
   "jade.dragncrops.pot_hint": "Cooks soups when set above an active heat source.",
 
   "tooltip.dragncrops.flail.tooltip": "Used to separate grain from Wheat, Rye, Rice or Corn.",
-  "tooltip.dragncrops.meat_mallet.tooltip": "Used to grind and tenderize meat.",
+  "tooltip.dragncrops.meat_mallet.tooltip": "Used to grind and tenderize meat or grind foods into paste.",
   "tooltip.dragncrops.placeable.tooltip": "Shift-Placeable",
   "tooltip.dragncrops.grain.tooltip": "Can be shift-placed for grain production.",
   "tooltip.dragncrops.tea.tooltip": "Brewed from Tea Leaves in a Teapot, optionally with fruit for extra flavor.",
