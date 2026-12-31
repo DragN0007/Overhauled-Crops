@@ -1,4 +1,4 @@
-// 1.20.1	2026-12-30T23:26:20.9000143	Item Models: dragncrops
+// 1.20.1	2026-12-30T23:35:18.8685467	Item Models: dragncrops
 378105d33588b24f1d22239e5d62ba5ffa050b15 assets/dragncrops/models/item/apple_candy.json
 6f1bfcda89929418c044c3c8ce81d1d352b2dace assets/dragncrops/models/item/apple_cocktail.json
 f3c1620b36b9b11c42da32f69f5398a672e222eb assets/dragncrops/models/item/apple_gelatin.json
@@ -211,6 +211,7 @@ e1098db2f2355c248063b39f9e04379fe5d651a0 assets/dragncrops/models/item/nut_bread
 817bfe36e0e8f66c05fddccf9e30fd819becaeea assets/dragncrops/models/item/omelette_nigiri.json
 0c2fe58bd9000822dd6b8ae5195abfc9c0836836 assets/dragncrops/models/item/oregano.json
 5dde708b8eb3bd4a3050ad1334230e954d88bc0a assets/dragncrops/models/item/peanut.json
+c08fa3feb0d1261cf044e0e5bf270a9effeb42b8 assets/dragncrops/models/item/peanut_butter.json
 f0f5a79ff6d6463eecfd4772a38ce279d76bf2af assets/dragncrops/models/item/plum.json
 d4c0a38b6b39c698231da3417da26d5d4f1cab62 assets/dragncrops/models/item/plum_candy.json
 2d966a3c880ac413d817fcc5a43d38e7b6b641e8 assets/dragncrops/models/item/plum_cocktail.json

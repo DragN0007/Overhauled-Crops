@@ -86,6 +86,7 @@ public class COItemModelProvider extends ItemModelProvider {
         simpleItem(COItems.COOKED_TOFU);
         simpleItem(COItems.FRUIT_PASTE);
         simpleItem(COItems.MUSHROOM_PASTE);
+        simpleItem(COItems.PEANUT_BUTTER);
 
         simpleItem(COItems.COD_NIGIRI);
         simpleItem(COItems.FUGU_NIGIRI);
